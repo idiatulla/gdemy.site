@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /spasibo.html
+
+Host: https://gdemy.site
+Sitemap: https://gdemy.site/sitemap.xml

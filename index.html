@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ГдеМойСайт — срочное восстановление сайта без резервной копии после сбоя хостинга</title>
+<meta name="description" content="Потеряли сайт из-за аварии на хостинге и нет резервной копии? Поможем вернуть страницы, тексты и позиции в поиске. Бесплатный аудит сохранности, официальный договор с ИП, возврат предоплаты при неудаче. Казань и удалённо по всей России.">
+<link rel="canonical" href="https://gdemy.site/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F5A524' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='24' height='24' rx='5' fill='%230F1216' stroke='none'/%3E%3Ccircle cx='11' cy='11' r='6'/%3E%3Cpath d='m19 19-3-3'/%3E%3Cpath d='M11 8.5V11l1.8 1.2'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ГдеМойСайт">
+<meta property="og:url" content="https://gdemy.site/">
+<meta property="og:title" content="ГдеМойСайт — восстановление сайта без резервной копии после сбоя хостинга">
+<meta property="og:description" content="Соберём утраченный сайт по архивам и кэшу поисковиков с сохранением URL и SEO-позиций. Бесплатная проверка, договор с ИП, гарантия возврата предоплаты.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:ital,wght@0,400;0,700;1,400;1,700&display=swap">
+<style>
+:root{--dark:#0F1216;--dark2:#181C22;--line:#2A3038;--accent:#F5A524;--accent-ink:#B45309;--muted:#5B6470;--muted-d:#A7B0BB;--cream:#FFF7EB}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Anonymous Pro',monospace;color:#111418;background:#fff;line-height:1.55;font-size:17px}
+a{color:#111418}a:hover{color:var(--accent-ink)}
+a[href^="tel:"]{white-space:nowrap}
+.wrap{max-width:1200px;margin:0 auto}
+h1,h2,.display{font-family:'Anonymous Pro',monospace;font-weight:700;line-height:1.15;text-wrap:balance}
+h2{margin:0 0 16px;font-size:clamp(26px,3.2vw,38px)}
+h3{margin:0 0 8px;font-size:19px;text-wrap:balance}
+p,li{text-wrap:pretty}
+section{padding:80px 20px}
+.dark{background:var(--dark);color:#fff}
+.dark a{color:#D7DCE2}
+.btn{display:inline-block;padding:16px 28px;border-radius:10px;font-weight:700;font-size:17px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+.btn-accent{background:var(--accent);color:var(--dark)!important}
+.btn-accent:hover{filter:brightness(1.08)}
+.btn-ghost{background:var(--dark2);border:1.5px solid #4A535E;color:#fff!important}
+.btn-ghost:hover{border-color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:20px 0}
+header{background:var(--dark);padding:0 20px}
+.logo{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-family:'Anonymous Pro',monospace;font-weight:700;font-size:20px}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:24px;font-size:15px}
+nav a{text-decoration:none}
+nav .btn{padding:10px 18px;font-size:15px}
+.hero{padding-top:48px;padding-bottom:88px}
+.hero .wrap{display:flex;flex-wrap:wrap;gap:48px;align-items:center}
+.hero-main{flex:999 1 560px;min-width:0}
+.pill{display:inline-block;margin:0 0 20px;padding:6px 14px;border:1px solid var(--accent);color:var(--accent);border-radius:999px;font-size:14px;font-weight:600}
+.hero h1{margin:0 0 20px;font-size:clamp(30px,5vw,54px)}
+.lead{margin:0 0 32px;font-size:19px;color:#C3CAD3;max-width:640px}
+.row{display:flex;flex-wrap:wrap;gap:14px}
+.promise{display:flex;align-items:center;gap:12px;margin-top:16px;font-weight:700}
+.promise:first-of-type{margin-top:28px}
+.card-dark{flex:1 1 340px;min-width:0;background:var(--dark2);border:1px solid var(--line);border-radius:16px;padding:28px}
+.card-dark ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:12px;color:#C3CAD3}
+.split{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}
+.split>h2{flex:1 1 320px}
+.split>div{flex:999 1 560px;min-width:0;color:#3A424C}
+.split p{margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.card{background:#fff;border:1px solid #E4E7EB;border-radius:14px;padding:26px}
+.card p{margin:0;color:var(--muted)}
+.sub{margin:0 0 40px;color:var(--muted);max-width:680px}
+.box{background:#F4F5F7;border-radius:20px;padding:clamp(28px,4vw,56px)}
+.checks{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px 40px}
+.checks li{display:flex;gap:12px}
+.checks svg{flex:none;margin-top:3px}
+.num{margin:0 0 12px;font-family:'Anonymous Pro',monospace;font-size:40px;font-weight:700;color:var(--accent-ink);line-height:1}
+.step p{margin:0;color:var(--muted)}
+.price-card{background:var(--dark2);border:1px solid var(--line);border-radius:16px;padding:30px}
+.price-card.hl{border:2px solid var(--accent)}
+button.price-card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;width:100%;font:inherit;color:#fff;cursor:pointer;position:relative;transition:transform .15s,border-color .15s,box-shadow .15s}
+button.price-card:hover{transform:translateY(-3px);border-color:#4A535E}
+button.price-card:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+button.price-card>p:last-of-type{margin-bottom:18px!important}
+button.price-card .pick{margin-top:auto;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;border:1.5px solid #4A535E;font-weight:700;font-size:15px;color:#fff}
+button.price-card .tag{position:absolute;top:16px;right:16px;font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.03em}
+button.price-card.sel{border:2px solid var(--accent);box-shadow:0 0 0 4px rgba(245,165,36,.18)}
+button.price-card.sel .pick{background:var(--accent);border-color:var(--accent);color:var(--dark)}
+.plans-note{margin:18px 0 0!important;color:var(--muted-d)!important;font-size:15px}
+.plan-chips .radio{padding:10px 14px}
+.plan-chosen{margin:0;font-size:15px;font-weight:700;color:var(--accent-ink);display:none}
+.plan-chosen.on{display:block}
+@media (prefers-reduced-motion:reduce){button.price-card{transition:none}button.price-card:hover{transform:none}}
+.price-card p{margin:0;color:var(--muted-d)}
+.price{margin:16px 0 6px!important;font-family:'Anonymous Pro',monospace;font-size:30px;font-weight:700;color:#fff!important}
+.mode{background:var(--dark2);border:1px solid #4A535E;border-radius:16px;padding:28px}
+.mode.hl{border:2px solid var(--accent)}
+button.mode{display:flex;flex-direction:column;align-items:flex-start;text-align:left;width:100%;font:inherit;color:#fff;background:var(--dark2);cursor:pointer;transition:transform .15s,border-color .15s,box-shadow .15s}
+button.mode:hover{transform:translateY(-3px);border-color:#8A94A0}
+button.mode:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+button.mode .pick{margin-top:18px;display:inline-flex;padding:10px 16px;border-radius:10px;border:1.5px solid #4A535E;font-weight:700;font-size:15px;color:#fff}
+button.mode.sel{border:2px solid var(--accent);box-shadow:0 0 0 4px rgba(245,165,36,.18)}
+button.mode.sel .pick{background:var(--accent);border-color:var(--accent);color:var(--dark)}
+@media (prefers-reduced-motion:reduce){button.mode{transition:none}button.mode:hover{transform:none}}
+.mode p{margin:0;color:#C3CAD3}
+.faq{max-width:860px;margin:0 auto}
+details{background:#fff;border:1px solid #E4E7EB;border-radius:12px;padding:20px 24px;margin-bottom:12px}
+details.hl{border:2px solid var(--accent)}
+summary{font-weight:700;font-size:18px;cursor:pointer}
+details p{margin:14px 0 0;color:var(--muted)}
+.form-box{background:var(--cream);border-radius:20px;padding:clamp(28px,4vw,56px);display:flex;flex-wrap:wrap;gap:40px}
+.form-info{flex:1 1 340px;min-width:0}
+.form-info p{margin:0 0 8px}
+form{flex:999 1 460px;min-width:0;display:flex;flex-direction:column;gap:16px}
+label.f{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px}
+input[type=text],input[type=tel],textarea{font:inherit;font-weight:400;padding:14px 16px;border:1px solid #C9CED5;border-radius:10px;background:#fff;width:100%}
+input:focus,textarea:focus{outline:2px solid var(--accent-ink);outline-offset:1px;border-color:transparent}
+textarea{resize:vertical}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+legend{font-weight:600;font-size:15px;margin-bottom:8px;padding:0}
+.radio{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #C9CED5;border-radius:10px;padding:12px 16px;cursor:pointer;font-size:15px}
+.radio input{accent-color:var(--accent-ink);width:18px;height:18px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted)}
+.consent input{margin-top:3px;width:18px;height:18px;accent-color:var(--accent-ink);flex:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.submit{background:var(--dark);color:#fff;min-height:54px}
+.submit:hover{background:#262c34}
+.submit:disabled{opacity:.6;cursor:wait}
+.status{margin:0;padding:14px 16px;border-radius:10px;font-weight:600;display:none}
+.status.ok{display:block;background:#E5F6EA;color:#14532D}
+.status.err{display:block;background:#FDE8E8;color:#7F1D1D}
+footer{background:var(--dark);color:var(--muted-d);padding:32px 20px;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer a{color:var(--muted-d)}
+
+.trust-strip{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0;padding:0;list-style:none}
+.trust-strip li{display:flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid var(--line);background:var(--dark2);border-radius:999px;font-size:14px;font-weight:600;color:#D7DCE2}
+.cta-note{margin:12px 0 0;font-size:14px;color:var(--muted-d)}
+.check-box{display:flex;flex-wrap:wrap;gap:32px;align-items:center;border:2px dashed #E7C48A;background:#FFFCF6;border-radius:20px;padding:clamp(24px,4vw,44px)}
+.check-box>div{flex:1 1 320px;min-width:0}
+.check-box p{margin:0 0 10px;color:#3A424C}
+.check-form{display:flex;flex-wrap:wrap;gap:10px;flex-direction:row}
+.check-form input{flex:1 1 220px}
+.check-form .btn{flex:none}
+.check-links{display:none;margin-top:14px;flex-wrap:wrap;gap:10px}
+.check-links.on{display:flex}
+.check-links a{display:inline-flex;align-items:center;gap:6px;padding:10px 14px;border:1px solid #C9CED5;border-radius:10px;background:#fff;font-size:15px;font-weight:600;text-decoration:none}
+.check-after{display:none;margin-top:14px!important;font-size:15px}
+.check-after.on{display:block}
+.trust-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:20px}
+.trust-card{background:#fff;border:1px solid #E4E7EB;border-radius:14px;padding:26px;display:flex;flex-direction:column;gap:8px}
+.trust-card .ic{width:46px;height:46px;border-radius:12px;background:var(--cream);display:flex;align-items:center;justify-content:center;margin-bottom:6px}
+.trust-card p{margin:0;color:var(--muted)}
+.trust-card a.more{margin-top:auto;padding-top:8px;font-weight:700;font-size:15px;color:var(--accent-ink)}
+.person{display:flex;flex-wrap:wrap;gap:24px;align-items:center;margin-top:24px;background:#F4F5F7;border-radius:16px;padding:24px 28px}
+.person .ava{position:relative;overflow:hidden;flex:none;width:120px;height:120px;border-radius:50%;background:var(--dark);color:var(--accent);display:flex;align-items:center;justify-content:center;font-family:'Anonymous Pro',monospace;font-weight:700;font-size:24px}
+.person .ava img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.person>div.person-main{flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:10px}
+.person h3{margin:0}
+.skills{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.skills li{padding:6px 12px;border-radius:999px;background:#fff;border:1px solid #E4E7EB;font-size:14px;font-weight:600;color:#111418}
+.person .person-note{font-size:15px;color:var(--muted)}
+.person p{margin:0;color:#3A424C}
+.offer-list{margin:0 0 24px;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+.offer-list li{display:flex;gap:10px;color:#3A424C}
+.offer-list svg{flex:none;margin-top:3px}
+.free-tag{display:inline-block;margin:0 0 14px;padding:6px 12px;border-radius:999px;background:var(--accent);color:var(--dark);font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.form-contacts{margin-top:24px;padding-top:20px;border-top:1px solid #EADBC2;font-size:15px}
+details.more-f{background:transparent;border:0;padding:0;margin:0}
+details.more-f summary{font-size:15px;font-weight:600;color:var(--accent-ink)}
+details.more-f[open] summary{margin-bottom:14px}
+details.more-f>div{display:flex;flex-direction:column;gap:16px}
+.mbar{display:none}
+@media (max-width:720px){
+ nav{display:none}
+ .hero{padding-top:16px}
+ .mbar{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(15,18,22,.96);border-top:1px solid var(--line)}
+ .mbar a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none}
+ .mbar .c1{background:var(--accent);color:var(--dark)}
+ .mbar .c2{flex:0 0 52px;border:1.5px solid #4A535E;color:#fff}
+ footer{padding-bottom:96px}
+}
+header nav a:not(.btn){color:#D7DCE2}
+header nav a:not(.btn):hover{color:var(--accent)}
+header .logo{color:#fff}
+
+/* Курсорная подсветка + сетка на тёмных и светлых блоках */
+.cursor-grid-dark,
+.cursor-grid-light{
+ position:relative;
+ --spot-x:-9999px;
+ --spot-y:-9999px;
+ --spot-grid-color:rgba(255,255,255,.07);
+ --spot-glow-color:rgba(245,165,36,.13);
+}
+.cursor-grid-light{
+ --spot-grid-color:rgba(17,20,24,.08);
+ --spot-glow-color:rgba(245,165,36,.14);
+}
+.cursor-grid-dark::before,
+.cursor-grid-light::before{
+ content:"";
+ position:absolute;
+ inset:0;
+ border-radius:inherit;
+ z-index:0;
+ pointer-events:none;
+ background-image:
+  linear-gradient(to right,var(--spot-grid-color) 1px,transparent 1px),
+  linear-gradient(to bottom,var(--spot-grid-color) 1px,transparent 1px);
+ background-size:28px 28px;
+ -webkit-mask-image:radial-gradient(circle 260px at var(--spot-x) var(--spot-y),#000 0%,transparent 100%);
+ mask-image:radial-gradient(circle 260px at var(--spot-x) var(--spot-y),#000 0%,transparent 100%);
+}
+.cursor-grid-dark::after,
+.cursor-grid-light::after{
+ content:"";
+ position:absolute;
+ inset:0;
+ border-radius:inherit;
+ z-index:0;
+ pointer-events:none;
+ background:radial-gradient(circle 260px at var(--spot-x) var(--spot-y),var(--spot-glow-color),transparent 70%);
+}
+.cursor-grid-dark>*,
+.cursor-grid-light>*{
+ position:relative;
+ z-index:1;
+}
+</style>
+</head>
+<body>
+
+<header class="cursor-grid-dark">
+<div class="wrap">
+<a class="logo" href="#top">
+<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#F5A524" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v3l2 1.5"/></svg>
+ГдеМойСайт
+</a>
+<nav aria-label="Навигация по разделам">
+<a href="#cases">Примеры задач</a>
+<a href="#how">Этапы</a>
+<a href="#trust">Надёжность</a>
+<a href="#price">Стоимость</a>
+<a href="#faq">Ответы</a>
+<a class="btn btn-accent" href="#form">Проверить сайт бесплатно</a>
+</nav>
+</div>
+</header>
+
+<main id="top">
+<section class="dark hero cursor-grid-dark">
+<div class="wrap">
+<div class="hero-main">
+<p class="pill">Экстренная помощь после аварии на&nbsp;Beget (2&nbsp;ноября&nbsp;2026)</p>
+<h1>Потеряли сайт из-за&nbsp;падения хостинга? Соберём&nbsp;его заново без&nbsp;резервной копии</h1>
+<p class="lead">Поднимаем утраченные проекты по&nbsp;цифровым следам в&nbsp;сети: вытаскиваем страницы из&nbsp;архивных снимков, кэша поисковых систем, ваших локальных папок и&nbsp;переписок. Сохраняем прежние&nbsp;URL, контент и&nbsp;медиафайлы, чтобы трафик из&nbsp;поиска не&nbsp;просел.</p>
+<div class="row">
+<a class="btn btn-accent" href="#form">Проверить сайт бесплатно</a>
+<a class="btn btn-ghost" href="tel:+79372916666">+7(937)291&#8209;6666</a>
+<a class="btn btn-ghost" href="https://t.me/idiatulla" target="_blank" rel="noopener">Telegram</a>
+<a class="btn btn-ghost" href="https://max.ru/u/f9LHodD0cOK1zHQUJcmPuiin_PxEavQv9hx3fg9QZwSE6kj1FkMUK59IMxQ" target="_blank" rel="noopener">MAX</a>
+<a class="btn btn-ghost" href="https://wa.me/79372916666" target="_blank" rel="noopener">WhatsApp</a>
+</div>
+<p class="cta-note">Первичная проверка бесплатна и&nbsp;ни&nbsp;к&nbsp;чему не&nbsp;обязывает: изучим сохранённые копии и&nbsp;честно оценим объём восстановления.</p>
+<ul class="trust-strip" aria-label="Ключевые условия">
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F5A524" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Фиксируем условия в&nbsp;договоре заранее</li>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F5A524" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Не&nbsp;сможем вернуть&nbsp;— вернём предоплату</li>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F5A524" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Личная встреча в&nbsp;Казани без&nbsp;аванса</li>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F5A524" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Официально через ИП&nbsp;с&nbsp;документами</li>
+</ul>
+</div>
+<div class="card-dark">
+<p class="display" style="margin:0 0 18px;font-size:17px;font-weight:500">Первые шаги, чтобы не&nbsp;усугубить потери</p>
+<ol>
+<li>Не&nbsp;вешайте на&nbsp;домен пустую «заглушку»&nbsp;— роботы Яндекса и&nbsp;Google быстро затрут старые страницы в&nbsp;индексе.</li>
+<li>Найдите всё, что&nbsp;могло остаться на&nbsp;компьютерах и&nbsp;в&nbsp;почте: исходники, презентации, прайс-листы, переписку с&nbsp;подрядчиками.</li>
+<li>Уточните, у&nbsp;какого регистратора находится домен и&nbsp;когда истекает срок&nbsp;его продления.</li>
+<li>Отправьте&nbsp;нам адрес ресурса&nbsp;— оперативно проверим, какие копии доступны для&nbsp;сборки.</li>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="cursor-grid-light" style="background:var(--cream)">
+<div class="wrap split">
+<h2>Почему сайты исчезли</h2>
+<div>
+<p>В&nbsp;ночь со&nbsp;1&nbsp;на&nbsp;2&nbsp;ноября 2026&nbsp;года инфраструктура хостинг-провайдера Beget подверглась крупной атаке. Из&nbsp;строя вышли клиентские веб-ресурсы, почтовые ящики, DNS-серверы и&nbsp;личные кабинеты, а&nbsp;позже провайдер признал частичную утрату данных.</p>
+<p style="margin:0">Отсутствие собственного бэкапа не&nbsp;означает, что&nbsp;проект погиб навсегда. Если сайт был открыт для&nbsp;индексации, в&nbsp;интернете почти наверняка сохранились фрагменты и&nbsp;копии, позволяющие реконструировать&nbsp;его с&nbsp;нуля.</p>
+</div>
+</div>
+</section>
+
+<section class="cursor-grid-light" style="padding-bottom:0">
+<div class="wrap check-box">
+<div>
+<h2 style="font-size:clamp(22px,2.6vw,30px)">Быстрая самопроверка домена</h2>
+<p>Укажите адрес вашего ресурса&nbsp;— инструмент сформирует прямые ссылки на&nbsp;историю снимков и&nbsp;выдачу поисковиков. Наличие страниц&nbsp;там означает высокие шансы на&nbsp;успешный возврат проекта.</p>
+</div>
+<div>
+<form class="check-form" id="archCheck" novalidate>
+<input type="text" id="archDomain" placeholder="vash-sait.ru" autocomplete="url" aria-label="Доменное имя сайта">
+<button class="btn btn-accent" type="submit">Показать копии</button>
+</form>
+<div class="check-links" id="archLinks">
+<a id="archWb" target="_blank" rel="noopener">Wayback&nbsp;Machine ↗</a>
+<a id="archYa" target="_blank" rel="noopener">Индекс Яндекса ↗</a>
+<a id="archGo" target="_blank" rel="noopener">Индекс Google ↗</a>
+</div>
+<p class="check-after" id="archAfter">Видите сохранённые снимки или&nbsp;проиндексированные&nbsp;URL? Отлично&nbsp;— основу&nbsp;уже можно забирать. Если пусто&nbsp;— не&nbsp;спешите опускать руки, есть альтернативные каналы поиска. <a href="#form"><b>Запросите бесплатный разбор</b></a>: проверим все доступные базы и&nbsp;сообщим реальные перспективы.</p>
+</div>
+</div>
+</section>
+
+<section class="cursor-grid-light">
+<div class="wrap">
+<h2>Где&nbsp;мы ищем пропавшие данные</h2>
+<p class="sub">Исследуем сразу несколько независимых каналов и&nbsp;объединяем найденное в&nbsp;цельный рабочий ресурс.</p>
+<div class="grid">
+<div class="card"><h3>Архивные хранилища</h3><p>Поднимаем исторические слепки из&nbsp;Wayback&nbsp;Machine и&nbsp;смежных веб-архивов&nbsp;— нередко&nbsp;там уцелели вёрстка, стили и&nbsp;графика.</p></div>
+<div class="card"><h3>Кэш поисковых систем</h3><p>Выгружаем проиндексированные адреса, заголовки, описания и&nbsp;текстовые фрагменты, сохранившиеся в&nbsp;базе Яндекса и&nbsp;Google.</p></div>
+<div class="card"><h3>Локальные следы</h3><p>Задействуем материалы, оставшиеся у&nbsp;вашей команды: документы, прайсы, каталоги, фотоархивы и&nbsp;переписки в&nbsp;мессенджерах.</p></div>
+<div class="card"><h3>Внешние профили</h3><p>Собираем описания услуг, карточки ассортимента, публикации и&nbsp;отзывы со&nbsp;сторонних каталогов, карт и&nbsp;социальных сетей.</p></div>
+</div>
+</div>
+</section>
+
+<section class="cursor-grid-light" style="padding-top:0">
+<div class="wrap box">
+<h2 style="margin-bottom:32px">Итог нашей работы</h2>
+<ul class="checks">
+<li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Воссозданная структура разделов, тексты и&nbsp;визуальный контент</li>
+<li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Точное совпадение прежних URL-адресов для&nbsp;защиты SEO-трафика</li>
+<li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Оформление и&nbsp;логика блоков, максимально приближенные к&nbsp;оригиналу</li>
+<li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Исправные формы обратной связи, контакты и&nbsp;уведомления о&nbsp;заявках</li>
+<li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Развёртывание на&nbsp;стабильном сервере и&nbsp;корректная привязка домена</li>
+<li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Настроенное регулярное резервное копирование на&nbsp;внешнее хранилище</li>
+</ul>
+</div>
+</section>
+
+<section id="cases" class="cursor-grid-light" style="padding-top:0">
+<div class="wrap">
+<h2>С&nbsp;какими задачами к&nbsp;нам приходят</h2>
+<p class="sub">Ниже&nbsp;— типовые сценарии после серверных аварий, чтобы&nbsp;вы заранее понимали порядок действий и&nbsp;бюджет. Конкретный объём работ всегда зависит от&nbsp;сохранности вашего проекта.</p>
+<div class="grid">
+<div class="card"><p class="num" style="font-size:22px;margin-bottom:10px;color:#B45309">Одностраничник</p><h3>«Проект лежит, резервных копий&nbsp;нет»</h3><p><b style="color:#111418">Что&nbsp;обычно удаётся найти:</b> полные или&nbsp;частичные архивные слепки и&nbsp;тексты в&nbsp;выдаче.</p><p style="margin-top:8px"><b style="color:#111418">Наш план:</b> извлекаем вёрстку и&nbsp;графику, заново подключаем отправку лидов и&nbsp;переносим на&nbsp;новую площадку.</p><p style="margin-top:8px"><b style="color:#111418">Срок и&nbsp;бюджет:</b> от&nbsp;1&nbsp;часа, 10&nbsp;000&nbsp;₽.</p></div>
+<div class="card"><p class="num" style="font-size:22px;margin-bottom:10px;color:#B45309">Корпоративный портал</p><h3>«Исчезли разделы услуг, статьи и&nbsp;медиа»</h3><p><b style="color:#111418">Что&nbsp;обычно удаётся найти:</b> ключевые страницы в&nbsp;веб-архиве, остальные&nbsp;URL и&nbsp;тексты&nbsp;— в&nbsp;поисковиках и&nbsp;ваших документах.</p><p style="margin-top:8px"><b style="color:#111418">Наш план:</b> воссоздаём иерархию и&nbsp;адресацию ради сохранения позиций, восполняем пробелы по&nbsp;вашим файлам.</p><p style="margin-top:8px"><b style="color:#111418">Срок и&nbsp;бюджет:</b> от&nbsp;3–5&nbsp;часов, от&nbsp;20&nbsp;000&nbsp;₽.</p></div>
+<div class="card"><p class="num" style="font-size:22px;margin-bottom:10px;color:#B45309">Онлайн-витрина</p><h3>«Потерян каталог товаров и&nbsp;оформление заказа»</h3><p><b style="color:#111418">Что&nbsp;обычно удаётся найти:</b> описания и&nbsp;фото позиций в&nbsp;архиве, на&nbsp;маркетплейсах и&nbsp;в&nbsp;выгрузках прайсов.</p><p style="margin-top:8px"><b style="color:#111418">Наш план:</b> собираем ассортимент, восстанавливаем корзину и&nbsp;формы. Если серверной базы клиентов и&nbsp;заказов не&nbsp;осталось, честно предупредим об&nbsp;этом до&nbsp;старта.</p><p style="margin-top:8px"><b style="color:#111418">Срок и&nbsp;бюджет:</b> от&nbsp;5–10&nbsp;часов, от&nbsp;30&nbsp;000&nbsp;₽.</p></div>
+</div>
+</div>
+</section>
+
+<section id="how" class="cursor-grid-light" style="padding-top:0">
+<div class="wrap">
+<h2 style="margin-bottom:40px">Порядок восстановления</h2>
+<div class="grid">
+<div class="step"><p class="num">01</p><h3>Обращение</h3><p>Передаёте доменное имя и&nbsp;все материалы, которые уцелели на&nbsp;вашей стороне.</p></div>
+<div class="step"><p class="num">02</p><h3>Диагностика и&nbsp;договор</h3><p>Анализируем все источники, называем реальный процент возврата, точную смету и&nbsp;сроки. Подписываем официальный договор.</p></div>
+<div class="step"><p class="num">03</p><h3>Сборка проекта</h3><p>Выгружаем данные, очищаем код от&nbsp;мусора, восстанавливаем маршруты, графику и&nbsp;работоспособность форм.</p></div>
+<div class="step"><p class="num">04</p><h3>Переезд и&nbsp;защита</h3><p>Выкладываем готовый сайт на&nbsp;надёжный хостинг, переключаем&nbsp;DNS и&nbsp;автоматизируем резервное копирование.</p></div>
+</div>
+</div>
+</section>
+
+<section id="trust" class="cursor-grid-light" style="padding-top:0">
+<div class="wrap">
+<h2>Почему с&nbsp;«ГдеМойСайт» безопасно</h2>
+<p class="sub">Каждый час простоя стоит бизнесу клиентов и&nbsp;выручки. Мы работаем прозрачно, по&nbsp;официальному договору и&nbsp;не&nbsp;берём деньги за&nbsp;невозможный результат.</p>
+<div class="trust-grid">
+<div class="trust-card"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg></div><h3>Прозрачный договор на&nbsp;старте</h3><p>Стоимость, сроки и&nbsp;ответственность закрепляются документально после бесплатного аудита&nbsp;— когда объём восстановления&nbsp;уже понятен.</p></div>
+<div class="trust-card"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></div><h3>Гарантия возврата средств</h3><p>Если по&nbsp;объективным причинам вернуть сайт не&nbsp;удастся, мы&nbsp;полностью возвращаем внесённый аванс&nbsp;— это прямо указано в&nbsp;договоре.</p></div>
+<div class="trust-card"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg></div><h3>Личная встреча в&nbsp;Казани</h3><p>Если не&nbsp;хочется отправлять предоплату удалённо&nbsp;— договоримся о&nbsp;встрече в&nbsp;Казани, подпишем договор на&nbsp;месте и&nbsp;проведём оплату после демонстрации готового результата.</p><a class="more" href="#form">Согласовать встречу в&nbsp;Казани ↓</a></div>
+<div class="trust-card"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg></div><h3>Без&nbsp;завышенных обещаний</h3><p>Сразу сообщаем, какие разделы восстановятся полностью, а&nbsp;что&nbsp;утрачено безвозвратно (например, серверные базы заказов без&nbsp;копий).</p></div>
+<div class="trust-card"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Официальный статус&nbsp;ИП</h3><p>ИП&nbsp;Валеев Эдуард Хайдарович · ИНН&nbsp;163900390303 · ОГРНИП&nbsp;325169000089885. Работаем с&nbsp;физлицами и&nbsp;организациями, предоставляем договор и&nbsp;закрывающие документы.</p><a class="more" href="https://egrul.nalog.ru/" target="_blank" rel="noopener">Проверить ИП&nbsp;в&nbsp;реестре&nbsp;ФНС ↗</a></div>
+<div class="trust-card"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><h3>Независимый сервис</h3><p>Мы не&nbsp;являемся представителями Beget и&nbsp;не&nbsp;навязываем конкретный хостинг. Поможем перенести ресурс на&nbsp;любую удобную площадку и&nbsp;настроить автобэкапы.</p></div>
+</div>
+<div class="person">
+<div class="ava"><img src="foto-eduard.jpg" alt="Эдуард Валеев" width="120" height="120" loading="lazy" onerror="this.remove()"><span aria-hidden="true">ЭВ</span></div>
+<div class="person-main">
+<h3>Эдуард Валеев</h3>
+<p>Руководитель проекта «ГдеМойСайт» (ИП&nbsp;Валеев Э.&nbsp;Х., г.&nbsp;Казань). Вы&nbsp;общаетесь и&nbsp;заключаете договор напрямую со&nbsp;мной, без&nbsp;менеджеров-посредников. Связаться можно в&nbsp;<a href="https://t.me/idiatulla" target="_blank" rel="noopener">Telegram</a>, <a href="https://max.ru/u/f9LHodD0cOK1zHQUJcmPuiin_PxEavQv9hx3fg9QZwSE6kj1FkMUK59IMxQ" target="_blank" rel="noopener">MAX</a>, <a href="https://wa.me/79372916666" target="_blank" rel="noopener">WhatsApp</a>, по&nbsp;почте <a href="mailto:info@gdemy.site">info@gdemy.site</a> или&nbsp;телефону <a href="tel:+79372916666">+7(937)291&#8209;6666</a>.</p>
+<ul class="skills" aria-label="Дополнительные компетенции">
+<li>Создание и&nbsp;доработка сайтов</li>
+<li>Автоматизация и&nbsp;Telegram-боты</li>
+<li>Интеграция CRM-систем</li>
+<li>Контекстная реклама</li>
+<li>Поисковая оптимизация (SEO)</li>
+<li>Веб-разработка</li>
+</ul>
+<p class="person-note">После спасения ресурса помогу не&nbsp;только снова запустить&nbsp;его в&nbsp;работу, но&nbsp;и&nbsp;подключить уведомления о&nbsp;заявках в&nbsp;Telegram или&nbsp;CRM, настроить рекламу и&nbsp;удержать позиции в&nbsp;выдаче.</p>
+</div>
+<a class="btn btn-accent" href="#form">Обсудить задачу бесплатно</a>
+</div>
+</div>
+</section>
+
+<section id="price" class="dark cursor-grid-dark">
+<div class="wrap">
+<h2>Форматы сотрудничества и&nbsp;ориентир по&nbsp;цене</h2>
+<p class="sub" style="color:var(--muted-d)">Ниже приведены базовые рамки стоимости и&nbsp;сроков. Финальную смету называем после бесплатного аудита&nbsp;— она зависит от&nbsp;масштаба ресурса и&nbsp;полноты найденных данных.</p>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-bottom:40px">
+<button type="button" class="mode" data-pay="prepay" aria-pressed="false"><h3 style="font-size:20px;margin-bottom:10px">Дистанционно по&nbsp;всей&nbsp;РФ</h3><p>Подписываем договор в&nbsp;электронном виде, вы&nbsp;переводите предоплату, и&nbsp;мы&nbsp;сразу приступаем к&nbsp;сборке. При&nbsp;невозможности восстановления возвращаем деньги по&nbsp;договору.</p><span class="pick"><span class="pick-t">Выбрать</span></span></button>
+<button type="button" class="mode" data-pay="office" aria-pressed="false"><h3 style="font-size:20px;margin-bottom:10px">При&nbsp;личной встрече в&nbsp;Казани</h3><p>Предпочитаете оплату по&nbsp;факту? Встретимся в&nbsp;Казани по&nbsp;предварительной договорённости, оформим договор и&nbsp;восстановим проект при&nbsp;вас&nbsp;— расчёт только после проверки результата.</p><p style="margin-top:14px;font-weight:700;color:#fff">г.&nbsp;Казань · по&nbsp;предварительной записи</p><span class="pick"><span class="pick-t">Выбрать</span></span></button>
+</div>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+<button type="button" class="price-card" data-plan="landing" aria-pressed="false"><h3 style="font-size:20px">Визитка / лендинг</h3><p>Небольшой сайт до&nbsp;5&nbsp;страниц</p><p class="price">10&nbsp;000&nbsp;₽</p><p>Ориентир: от&nbsp;1&nbsp;часа до&nbsp;пары дней</p><span class="pick"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="pick-t">Выбрать</span></span></button>
+<button type="button" class="price-card" data-plan="company" aria-pressed="false"><h3 style="font-size:20px">Корпоративный сайт</h3><p>Разделы услуг, статьи, каталог</p><p class="price">от&nbsp;20&nbsp;000&nbsp;₽</p><p>Ориентир: от&nbsp;3–5&nbsp;часов до&nbsp;нескольких дней</p><span class="pick"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="pick-t">Выбрать</span></span></button>
+<button type="button" class="price-card" data-plan="shop" aria-pressed="false"><h3 style="font-size:20px">Интернет-магазин</h3><p>Карточки товаров, корзина, заказы</p><p class="price">от&nbsp;30&nbsp;000&nbsp;₽</p><p>Ориентир: от&nbsp;5–10&nbsp;часов до&nbsp;нескольких дней</p><span class="pick"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span class="pick-t">Выбрать</span></span></button>
+</div>
+<p class="plans-note">Кликните по&nbsp;подходящему варианту&nbsp;— тип проекта автоматически добавится в&nbsp;форму заявки ниже.</p>
+</div>
+</section>
+
+<section id="faq" class="cursor-grid-light">
+<div class="faq">
+<h2 style="margin-bottom:32px">Ответы на&nbsp;главные вопросы</h2>
+<details class="hl" open><summary>Диагностика действительно ничего не&nbsp;стоит?</summary><p>Да, мы&nbsp;бесплатно проверим доступные архивы и&nbsp;поисковые копии, покажем, что&nbsp;именно реально спасти, и&nbsp;обозначим бюджет. Оплата возникает только после вашего решения запускать работы по&nbsp;договору.</p></details>
+<details><summary>Что&nbsp;будет с&nbsp;деньгами, если вернуть сайт не&nbsp;выйдет?</summary><p>Мы&nbsp;возвращаем предоплату в&nbsp;полном объёме. Это официальное обязательство, прописанное в&nbsp;договоре с&nbsp;ИП, так что&nbsp;вы&nbsp;финансово защищены.</p></details>
+<details><summary>Можно&nbsp;ли обойтись без&nbsp;предоплаты?</summary><p>Да, в&nbsp;Казани возможна личная встреча по&nbsp;предварительной договорённости: оформляем документы на&nbsp;месте, проводим восстановление при&nbsp;вас, и&nbsp;вы&nbsp;оплачиваете работу после проверки готового сайта.</p></details>
+<details><summary>Удастся&nbsp;ли вернуть ресурс в&nbsp;точности таким, как&nbsp;был?</summary><p>Степень точности зависит от&nbsp;сохранённых следов. Страницы, тексты, метатеги и&nbsp;структуру обычно удаётся воссоздать почти целиком. А&nbsp;вот закрытые базы данных (история заказов, профили пользователей) без&nbsp;бэкапа недоступны&nbsp;— мы&nbsp;честно скажем об&nbsp;этом ещё до&nbsp;подписания договора.</p></details>
+<details><summary>А&nbsp;если в&nbsp;Wayback&nbsp;Machine&nbsp;нет ни&nbsp;одного снимка?</summary><p>Веб-архив&nbsp;— не&nbsp;единственный источник. Подключаем кэш поисковиков, сохранённые у&nbsp;вас документы, презентации и&nbsp;внешние площадки, а&nbsp;недостающие фрагменты можем бережно воссоздать по&nbsp;вашим материалам.</p></details>
+<details><summary>Не&nbsp;упадут&nbsp;ли позиции сайта в&nbsp;Яндексе и&nbsp;Google?</summary><p>Ключевой фактор для&nbsp;SEO&nbsp;— сохранить исходные URL-адреса, заголовки и&nbsp;тексты, и&nbsp;мы делаем на&nbsp;этом главный акцент. Чем быстрее проект снова начнёт отвечать поисковым роботам, тем мягче пройдёт индексация.</p></details>
+<details><summary>Если домен был куплен через Beget, что&nbsp;с&nbsp;ним делать?</summary><p>Проверим текущее состояние домена, делегирование и&nbsp;дату окончания регистрации, а&nbsp;при&nbsp;желании поможем безопасно перенести&nbsp;его к&nbsp;другому регистратору.</p></details>
+</div>
+</section>
+
+<section id="form" class="cursor-grid-light" style="padding-top:0">
+<div class="wrap form-box">
+<div class="form-info">
+<p class="free-tag">Бесплатный разбор</p>
+<h2>Узнайте, какую часть сайта можно спасти</h2>
+<p style="margin-bottom:20px;color:#3A424C">Напишите адрес пропавшего сайта&nbsp;— изучим все источники и&nbsp;свяжемся с&nbsp;вами по&nbsp;телефону или&nbsp;в&nbsp;мессенджере.</p>
+<ul class="offer-list">
+<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Проверим веб-архивы и&nbsp;индекс Яндекса с&nbsp;Google</li>
+<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Оценим, какой объём страниц и&nbsp;материалов реально вернуть</li>
+<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Рассчитаем ориентировочную стоимость и&nbsp;сроки запуска</li>
+<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Дадим рекомендации по&nbsp;домену и&nbsp;выбору нового хостинга</li>
+</ul>
+<p style="margin-bottom:0;font-weight:700">Проверка ни&nbsp;к&nbsp;чему не&nbsp;обязывает&nbsp;— решение о&nbsp;работе всегда за&nbsp;вами.</p>
+<div class="form-contacts">
+<p><b>Телефон:</b> <a href="tel:+79372916666">+7(937)291&#8209;6666</a></p>
+<p><b>Telegram:</b> <a href="https://t.me/idiatulla" target="_blank" rel="noopener">@idiatulla</a></p>
+<p><b>MAX:</b> <a href="https://max.ru/u/f9LHodD0cOK1zHQUJcmPuiin_PxEavQv9hx3fg9QZwSE6kj1FkMUK59IMxQ" target="_blank" rel="noopener">написать в&nbsp;MAX</a></p>
+<p><b>WhatsApp:</b> <a href="https://wa.me/79372916666" target="_blank" rel="noopener">написать в&nbsp;WhatsApp</a></p>
+<p><b>Email:</b> <a href="mailto:info@gdemy.site">info@gdemy.site</a></p>
+<p><b>Город:</b> Казань (личные встречи по&nbsp;договорённости, дистанционно&nbsp;— вся Россия)</p>
+</div>
+</div>
+<form id="leadForm" action="send.php" method="post" novalidate>
+<label class="f">Домен / адрес сайта *<input type="text" name="site" placeholder="vash-sait.ru" required maxlength="200" autocomplete="url"></label>
+<label class="f">Как&nbsp;к&nbsp;вам обращаться *<input type="text" name="name" required maxlength="100" autocomplete="name"></label>
+<label class="f">Телефон или&nbsp;ник в&nbsp;Telegram *<input type="text" name="contact" placeholder="+7(937)000-0000 или @username" required maxlength="100" autocomplete="tel"></label>
+<fieldset class="plan-chips">
+<legend>Какой у&nbsp;вас проект</legend>
+<label class="radio"><input type="radio" name="plan" value="landing">Визитка / лендинг</label>
+<label class="radio"><input type="radio" name="plan" value="company">Корпоративный сайт</label>
+<label class="radio"><input type="radio" name="plan" value="shop">Интернет-магазин</label>
+<label class="radio"><input type="radio" name="plan" value="unknown">Затрудняюсь ответить</label>
+</fieldset>
+<fieldset>
+<legend>С&nbsp;чего начнём</legend>
+<label class="radio"><input type="radio" name="request" value="consult" checked>Бесплатная диагностика</label>
+<label class="radio"><input type="radio" name="request" value="restore">Готовы сразу к&nbsp;восстановлению</label>
+</fieldset>
+<details class="more-f">
+<summary>Указать дополнительные детали (по&nbsp;желанию)</summary>
+<div>
+<fieldset>
+<legend>Удобный формат работы</legend>
+<label class="radio"><input type="radio" name="payment" value="prepay">Дистанционно, по&nbsp;договору с&nbsp;авансом</label>
+<label class="radio"><input type="radio" name="payment" value="office">Встреча в&nbsp;Казани, расчёт по&nbsp;факту</label>
+</fieldset>
+<label class="f">Какие материалы у&nbsp;вас сохранились<textarea name="comment" rows="3" maxlength="1500" placeholder="Например: остались прайсы, логотип, исходники фото; движок был WordPress или Bitrix"></textarea></label>
+</div>
+</details>
+<div class="hp" aria-hidden="true"><label>Оставьте пустым<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+<label class="consent"><input type="checkbox" name="consent" value="1" required><span>Даю согласие на&nbsp;обработку персональных данных в&nbsp;соответствии с&nbsp;<a href="privacy.html" target="_blank">Политикой конфиденциальности</a></span></label>
+<button class="btn submit" type="submit">Отправить на&nbsp;бесплатную проверку</button>
+<p class="status" id="formStatus" role="status" aria-live="polite"></p>
+</form>
+</div>
+</section>
+</main>
+
+<div class="mbar">
+<a class="c1" href="#form">Проверить сайт бесплатно</a>
+<a class="c2" href="tel:+79372916666" aria-label="Позвонить"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></a>
+</div>
+
+<footer class="cursor-grid-dark">
+<div class="wrap">
+<span>©&nbsp;2026&nbsp;ГдеМойСайт · Индивидуальный предприниматель Валеев Эдуард Хайдарович · ИНН&nbsp;163900390303 · ОГРНИП&nbsp;325169000089885 · г.&nbsp;Казань</span>
+<span style="flex-basis:100%">Размещённые на&nbsp;сайте сведения носят справочный характер и&nbsp;не&nbsp;являются публичной офертой в&nbsp;смысле ст.&nbsp;437 Гражданского кодекса&nbsp;РФ. Итоговая цена и&nbsp;сроки выполнения работ рассчитываются индивидуально после диагностики ресурса и&nbsp;закрепляются в&nbsp;договоре.</span>
+<span><a href="privacy.html">Политика конфиденциальности</a> · Независимый сервис, не&nbsp;аффилированный с&nbsp;хостинг-провайдером Beget.</span>
+</div>
+</footer>
+
+<script>
+(function(){
+  var form = document.getElementById('leadForm');
+  var status = document.getElementById('formStatus');
+  var btn = form.querySelector('button[type=submit]');
+  function show(ok, msg){ status.className = 'status ' + (ok ? 'ok' : 'err'); status.textContent = msg; }
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var req = ['site','name','contact'];
+    for (var i=0;i<req.length;i++){
+      var el = form.elements[req[i]];
+      if (!el.value.trim()){ show(false,'Пожалуйста, заполните обязательные поля со звёздочкой.'); el.focus(); return; }
+    }
+    if (!form.elements.consent.checked){ show(false,'Подтвердите согласие на обработку персональных данных.'); return; }
+    btn.disabled = true; btn.textContent = 'Отправляем заявку…';
+    fetch(form.action, { method:'POST', body:new FormData(form) })
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        show(d.ok, d.message);
+        if (d.ok){
+          setTimeout(function(){ form.reset(); window.location.href = 'spasibo.html'; }, 400);
+        }
+      })
+      .catch(function(){ show(false,'Ошибка отправки. Позвоните нам по номеру +7(937)291\u20116666 или напишите в Telegram @idiatulla'); })
+      .finally(function(){ btn.disabled = false; btn.textContent = 'Отправить на бесплатную проверку'; });
+  });
+})();
+</script>
+<script>
+(function(){
+  var f=document.getElementById('archCheck'); if(!f) return;
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var d=document.getElementById('archDomain').value.trim().toLowerCase()
+      .replace(/^https?:\/\//,'').replace(/^www\./,'').split(/[\/?#\s]/)[0];
+    if(!d||d.indexOf('.')<0){ document.getElementById('archDomain').focus(); return; }
+    document.getElementById('archWb').href='https://web.archive.org/web/*/'+d+'/*';
+    document.getElementById('archYa').href='https://yandex.ru/search/?text='+encodeURIComponent('site:'+d);
+    document.getElementById('archGo').href='https://www.google.com/search?q='+encodeURIComponent('site:'+d);
+    document.getElementById('archLinks').classList.add('on');
+    document.getElementById('archAfter').classList.add('on');
+    var site=document.querySelector('#leadForm [name=site]'); if(site&&!site.value) site.value=d;
+  });
+})();
+</script>
+<script>
+(function(){
+  var cards=[].slice.call(document.querySelectorAll('button.price-card[data-plan]'));
+  var form=document.getElementById('leadForm');
+  function mark(v){
+    cards.forEach(function(c){var on=c.getAttribute('data-plan')===v;c.classList.toggle('sel',on);c.setAttribute('aria-pressed',on?'true':'false');
+      var t=c.querySelector('.pick-t');if(t)t.textContent=on?'Выбрано':'Выбрать';});
+  }
+  cards.forEach(function(c){c.addEventListener('click',function(){
+    var v=c.getAttribute('data-plan');mark(v);
+    var r=form&&form.querySelector('input[name=plan][value="'+v+'"]');if(r)r.checked=true;
+    var box=document.getElementById('form');
+    if(box){var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;box.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'});
+      setTimeout(function(){var f=form.elements.site;if(f&&!f.value)try{f.focus({preventScroll:true})}catch(_){f.focus()}},rm?0:600);}
+  });});
+  if(form)form.addEventListener('change',function(e){if(e.target.name==='plan')mark(e.target.value);});
+  if(form)form.addEventListener('reset',function(){setTimeout(function(){mark('')},0)});
+})();
+</script>
+<script>
+(function(){
+  var cards=[].slice.call(document.querySelectorAll('button.mode[data-pay]'));
+  var form=document.getElementById('leadForm');
+  function mark(v){cards.forEach(function(c){var on=c.getAttribute('data-pay')===v;c.classList.toggle('sel',on);c.setAttribute('aria-pressed',on?'true':'false');var t=c.querySelector('.pick-t');if(t)t.textContent=on?'Выбрано':'Выбрать';});}
+  cards.forEach(function(c){c.addEventListener('click',function(){
+    var v=c.getAttribute('data-pay');mark(v);
+    var r=form&&form.querySelector('input[name=payment][value="'+v+'"]');if(r)r.checked=true;
+    var d=form&&form.querySelector('details.more-f');if(d)d.open=true;
+    var box=document.getElementById('form');
+    if(box){var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;box.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'});}
+  });});
+  if(form)form.addEventListener('change',function(e){if(e.target.name==='payment')mark(e.target.value);});
+  if(form)form.addEventListener('reset',function(){setTimeout(function(){mark('')},0)});
+})();
+</script>
+<script>
+(function(){
+  var targets=[].slice.call(document.querySelectorAll('.cursor-grid-dark, .cursor-grid-light'));
+  if(!targets.length) return;
+  if(!window.matchMedia||!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  var SPOT_MARGIN=280, rafId=null, lastX=null, lastY=null;
+  function applySpot(){
+    rafId=null;
+    if(lastX===null||lastY===null) return;
+    var coords=targets.map(function(el){
+      var r=el.getBoundingClientRect();
+      var inRange=lastX>=r.left-SPOT_MARGIN&&lastX<=r.right+SPOT_MARGIN&&lastY>=r.top-SPOT_MARGIN&&lastY<=r.bottom+SPOT_MARGIN;
+      return inRange?{el:el,x:(lastX-r.left)+'px',y:(lastY-r.top)+'px'}:{el:el,x:'-9999px',y:'-9999px'};
+    });
+    for(var i=0;i<coords.length;i++){
+      coords[i].el.style.setProperty('--spot-x',coords[i].x);
+      coords[i].el.style.setProperty('--spot-y',coords[i].y);
+    }
+  }
+  function scheduleSpot(){ if(rafId===null) rafId=requestAnimationFrame(applySpot); }
+  document.addEventListener('mousemove',function(e){ lastX=e.clientX; lastY=e.clientY; scheduleSpot(); },{passive:true});
+  window.addEventListener('scroll',function(){ if(lastX!==null&&lastY!==null) scheduleSpot(); },{passive:true});
+  document.addEventListener('mouseleave',function(){
+    lastX=null; lastY=null;
+    for(var i=0;i<targets.length;i++){
+      targets[i].style.setProperty('--spot-x','-9999px');
+      targets[i].style.setProperty('--spot-y','-9999px');
+    }
+  });
+})();
+</script>
+</body>
+</html>
