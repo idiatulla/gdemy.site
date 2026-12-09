@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:ital,wght@0,400;0,700;1,400;1,700&display=swap">
+<link rel="preload" as="image" href="hero-bg.jpg">
 <style>
 :root{--dark:#0A0D0C;--dark2:#151915;--line:#232A24;--accent:#4ECCA3;--accent-hover:#3DB894;--accent-ink:#178C6C;--muted:#5B615E;--muted-d:#9CA6A0;--cream:#ECF8F3}
 *{box-sizing:border-box}
@@ -41,10 +42,10 @@ header{background:var(--dark);padding:0 20px}
 nav{display:flex;flex-wrap:wrap;align-items:center;gap:24px;font-size:15px}
 nav a{text-decoration:none}
 nav .btn{padding:10px 18px;font-size:15px}
-.hero{padding-top:48px;padding-bottom:88px}
+.hero{padding-top:48px;padding-bottom:88px;background:linear-gradient(105deg,rgba(10,13,12,.88) 0%,rgba(10,13,12,.72) 55%,rgba(10,13,12,.84) 100%),url('hero-bg.jpg') center/cover no-repeat}
 .hero .wrap{display:flex;flex-wrap:wrap;gap:48px;align-items:center}
 .hero-main{flex:999 1 560px;min-width:0}
-.pill{display:inline-block;margin:0 0 20px;padding:6px 14px;border:1px solid var(--accent);color:var(--accent);border-radius:999px;font-size:14px;font-weight:600}
+.pill{display:inline-block;margin:0 0 20px;padding:6px 14px;background:rgba(10,13,12,.68);border:1px solid var(--accent);color:var(--accent);border-radius:999px;font-size:14px;font-weight:600}
 .hero h1{margin:0 0 20px;font-size:clamp(30px,5vw,54px)}
 .lead{margin:0 0 32px;font-size:19px;color:#C3CAD3;max-width:640px}
 .row{display:flex;flex-wrap:wrap;gap:14px}
