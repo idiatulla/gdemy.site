@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Восстановление сайта на WordPress, 1С-Битрикс и интернет-магазина без бэкапа — ГдеМойСайт</title>
+<meta name="description" content="Честный разбор восстановления сайтов на WordPress, 1С-Битрикс, OpenCart и интернет-магазинов без резервной копии: что реально вернуть из сети, а что утрачено безвозвратно без дампа БД.">
+<link rel="canonical" href="https://gdemy.site/stati/vosstanovlenie-wordpress-bitrix-magazin.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234ECCA3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='24' height='24' rx='5' fill='%230A0D0C' stroke='none'/%3E%3Ccircle cx='11' cy='11' r='6'/%3E%3Cpath d='m19 19-3-3'/%3E%3Cpath d='M11 8.5V11l1.8 1.2'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ГдеМойСайт">
+<meta property="og:url" content="https://gdemy.site/stati/vosstanovlenie-wordpress-bitrix-magazin.html">
+<meta property="og:title" content="Восстановление сайта на WordPress, 1С-Битрикс и интернет-магазина без бэкапа">
+<meta property="og:description" content="Что реально восстановить для CMS и онлайн-магазина без дампа базы данных, сколько это занимает времени и какой вариант выбрать.">
+<meta property="og:image" content="https://gdemy.site/hero-bg.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:ital,wght@0,400;0,700;1,400;1,700&display=swap">
+<link rel="stylesheet" href="stati.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Восстановление сайта на WordPress, 1С-Битрикс и интернет-магазина без бэкапа: что реально вернуть",
+      "description": "Подробный разбор возможностей и ограничений при восстановлении динамических сайтов и интернет-магазинов без резервной копии.",
+      "datePublished": "2026-12-10",
+      "dateModified": "2026-12-10",
+      "inLanguage": "ru-RU",
+      "author": { "@type": "Person", "name": "Эдуард Валеев" },
+      "publisher": { "@type": "Organization", "name": "ГдеМойСайт", "url": "https://gdemy.site/" },
+      "mainEntityOfPage": "https://gdemy.site/stati/vosstanovlenie-wordpress-bitrix-magazin.html",
+      "image": "https://gdemy.site/hero-bg.jpg"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Главная", "item": "https://gdemy.site/" },
+        { "@type": "ListItem", "position": 2, "name": "Статьи", "item": "https://gdemy.site/stati/" },
+        { "@type": "ListItem", "position": 3, "name": "Восстановление WordPress, Битрикс и магазинов", "item": "https://gdemy.site/stati/vosstanovlenie-wordpress-bitrix-magazin.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="cursor-grid-dark">
+  <div class="wrap">
+    <a class="logo" href="../index.html">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#4ECCA3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v3l2 1.5"/></svg>
+      ГдеМойСайт
+    </a>
+    <nav aria-label="Навигация">
+      <a href="../index.html#cases">Примеры задач</a>
+      <a href="../index.html#how">Этапы</a>
+      <a href="../index.html#price">Стоимость</a>
+      <a href="index.html" style="color:var(--accent)">Статьи</a>
+      <a class="btn btn-accent" href="../index.html#form">Проверить сайт бесплатно</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page-main cursor-grid-light">
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a href="../index.html">Главная</a><span class="sep">/</span><a href="index.html">Статьи</a><span class="sep">/</span><span class="current">WordPress, 1С-Битрикс и&nbsp;магазины</span>
+    </nav>
+
+    <div class="page-head">
+      <div class="eyebrow">CMS и&nbsp;интернет-магазины</div>
+      <h1>Восстановление сайта на&nbsp;WordPress, 1С-Битрикс и&nbsp;интернет-магазина без&nbsp;бэкапа</h1>
+      <p class="page-lead">С&nbsp;визитками всё относительно просто, но&nbsp;если на&nbsp;хостинге пропал сайт на&nbsp;WordPress, Битрикс, OpenCart или&nbsp;MODX, возникает главный вопрос: что&nbsp;именно можно спасти без&nbsp;дампа базы данных и&nbsp;как&nbsp;быстрее снова принимать заказы.</p>
+      <div class="meta-row">
+        <span>Автор: Эдуард Валеев</span>
+        <span>·</span>
+        <span>Обновлено: 10&nbsp;декабря 2026</span>
+        <span>·</span>
+        <span>Время чтения: ~5&nbsp;минут</span>
+      </div>
+    </div>
+
+    <div class="art-layout">
+      <aside class="art-toc" aria-label="Оглавление статьи">
+        <div class="art-toc-title">Содержание</div>
+        <ol>
+          <li><a href="#s1">1.&nbsp;Что&nbsp;вернётся, а&nbsp;что&nbsp;нет</a></li>
+          <li><a href="#s2">2.&nbsp;Два сценария: статика или&nbsp;CMS</a></li>
+          <li><a href="#s3">3.&nbsp;Как&nbsp;возвращается каталог товаров</a></li>
+          <li><a href="#s4">4.&nbsp;Корзина, оплаты и&nbsp;формы</a></li>
+          <li><a href="#s5">5.&nbsp;Сроки и&nbsp;стоимость работ</a></li>
+        </ol>
+        <div class="art-toc-cta">
+          <p>Упал корпоративный сайт или&nbsp;магазин?</p>
+          <a class="btn btn-accent" href="../index.html#form">Бесплатная оценка</a>
+        </div>
+      </aside>
+
+      <article class="art-body">
+        <section class="art-sec" id="s1">
+          <h2>1.&nbsp;Честная матрица: что&nbsp;реально вернуть без&nbsp;БД</h2>
+          <p>Мы&nbsp;всегда говорим клиентам правду до&nbsp;оплаты. Ниже&nbsp;— точная картина того, какие элементы динамического сайта поддаются восстановлению из&nbsp;открытых источников, а&nbsp;какие&nbsp;— нет:</p>
+          <div class="tbl-wrap">
+            <table class="art-tbl">
+              <thead>
+                <tr>
+                  <th>Элемент сайта</th>
+                  <th>Восстанавливается?</th>
+                  <th>Откуда берётся</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b>Дизайн, меню, тексты, статьи, услуги</b></td>
+                  <td><b>Да (85–100%)</b></td>
+                  <td>Веб-архив, кэш Яндекса и&nbsp;Google, ваши документы</td>
+                </tr>
+                <tr>
+                  <td><b>Прежние URL и&nbsp;SEO-метатеги</b></td>
+                  <td><b>Да</b></td>
+                  <td>Веб-архив, Вебмастер, Метрика, Search Console</td>
+                </tr>
+                <tr>
+                  <td><b>Каталог товаров, фото, характеристики</b></td>
+                  <td><b>Да (частично или&nbsp;полностью)</b></td>
+                  <td>Архив + прайсы из&nbsp;1С/Excel + карточки на&nbsp;маркетплейсах</td>
+                </tr>
+                <tr>
+                  <td><b>Корзина, формы заказа, калькуляторы</b></td>
+                  <td><b>Да (пересобираются)</b></td>
+                  <td>Настраиваются заново с&nbsp;отправкой заявок в&nbsp;CRM/мессенджер/почту</td>
+                </tr>
+                <tr>
+                  <td><b>База прошлых заказов, пароли, ЛК клиентов</b></td>
+                  <td><b>Нет</b></td>
+                  <td>Хранились только в&nbsp;закрытой БД; вернуть можно только из&nbsp;CRM, 1С или&nbsp;почты уведомлений</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="art-sec" id="s2">
+          <h2>2.&nbsp;Два сценария возврата: быстрый запуск или&nbsp;пересборка на&nbsp;CMS</h2>
+          <p>После аудита сохранённых страниц мы&nbsp;обычно предлагаем один из&nbsp;двух подходов:</p>
+          <ul>
+            <li><strong>Вариант А&nbsp;— быстрый запуск на&nbsp;лёгком HTML/PHP</strong> (от&nbsp;нескольких часов). Подходит, если сайт компании редко меняется и&nbsp;главное&nbsp;— как&nbsp;можно быстрее вернуть трафик и&nbsp;приём заявок. Сайт работает молниеносно, не&nbsp;требует обновлений плагинов и&nbsp;стоит заметно дешевле.</li>
+            <li><strong>Вариант Б&nbsp;— перенос контента на&nbsp;чистую CMS</strong> (WordPress, 1С-Битрикс или&nbsp;другую систему). Выбираем, когда нужно регулярно добавлять новости, менять цены в&nbsp;админке и&nbsp;синхронизировать каталог с&nbsp;1С. При&nbsp;этом сначала можно поднять статическую копию на&nbsp;домене, чтобы не&nbsp;терять заявки, а&nbsp;параллельно спокойно собирать админку.</li>
+          </ul>
+        </section>
+
+        <section class="art-sec" id="s3">
+          <h2>3.&nbsp;Как&nbsp;возвращают каталог интернет-магазина</h2>
+          <p>Для&nbsp;магазина на&nbsp;сотни или&nbsp;тысячи позиций ручной перенос неэффективен. Мы&nbsp;комбинируем парсинг уцелевших карточек из&nbsp;архива с&nbsp;вашими выгрузками из&nbsp;1С, МойСклад, Excel или&nbsp;YML-фидов, сопоставляя артикулы со&nbsp;старыми URL-адресами. Так&nbsp;возвращаются и&nbsp;актуальные цены, и&nbsp;SEO-вес карточек.</p>
+        </section>
+
+        <section class="art-sec" id="s4">
+          <h2>4.&nbsp;Формы заявок, корзина и&nbsp;уведомления</h2>
+          <p>В&nbsp;восстановленном магазине заново подключается корзина, форма быстрого заказа и&nbsp;уведомления менеджерам (на&nbsp;почту, в&nbsp;CRM или&nbsp;мессенджер). Если раньше использовался онлайн-эквайринг (ЮKassa, Сбер, Т-Банк), его модуль подключается повторно по&nbsp;вашим ключам из&nbsp;личного кабинета платёжной системы.</p>
+        </section>
+
+        <section class="art-sec" id="s5">
+          <h2>5.&nbsp;Ориентир по&nbsp;срокам и&nbsp;бюджету</h2>
+          <p>На&nbsp;практике восстановление корпоративного сайта компании занимает от&nbsp;3–5&nbsp;часов до&nbsp;нескольких дней (от&nbsp;20&nbsp;000&nbsp;₽), а&nbsp;интернет-магазина&nbsp;— от&nbsp;5–10&nbsp;часов до&nbsp;нескольких дней (от&nbsp;30&nbsp;000&nbsp;₽). Точную смету и&nbsp;перечень того, что&nbsp;удастся вернуть, мы&nbsp;называем после бесплатной диагностики и&nbsp;закрепляем в&nbsp;договоре с&nbsp;ИП.</p>
+        </section>
+
+        <div class="cta-banner cursor-grid-dark">
+          <div>
+            <h2>Оценим ваш сайт на&nbsp;CMS или&nbsp;магазин бесплатно</h2>
+            <p>Проверим сохранность каталога, страниц и&nbsp;URL, подскажем оптимальный путь&nbsp;— быстрая статика или&nbsp;пересборка на&nbsp;CMS.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-accent" href="../index.html#form">Записаться на&nbsp;разбор</a>
+            <a class="btn btn-ghost" href="tel:+79372916666">+7(937)291&#8209;6666</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <section class="related">
+      <h2>Читайте также</h2>
+      <div class="articles-grid">
+        <article class="article-card">
+          <span class="article-tag">SEO и&nbsp;трафик</span>
+          <h2><a href="kak-sohranit-seo-posle-sboya.html">Как&nbsp;не&nbsp;потерять позиции в&nbsp;Яндексе и&nbsp;Google после сбоя</a></h2>
+          <p>Сохранение URL, редиректы 301 и&nbsp;ускорение переиндексации.</p>
+          <a class="read-more" href="kak-sohranit-seo-posle-sboya.html">Читать →</a>
+        </article>
+        <article class="article-card">
+          <span class="article-tag">Профилактика</span>
+          <h2><a href="avtomaticheskie-bekapy-sajta.html">Автоматические бэкапы сайта по&nbsp;правилу 3-2-1</a></h2>
+          <p>Как&nbsp;настроить резервные копии файлов и&nbsp;БД в&nbsp;независимое облако.</p>
+          <a class="read-more" href="avtomaticheskie-bekapy-sajta.html">Читать →</a>
+        </article>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="cursor-grid-dark">
+  <div class="wrap">
+    <span>©&nbsp;2026&nbsp;ГдеМойСайт · Индивидуальный предприниматель Валеев Эдуард Хайдарович · ИНН&nbsp;163900390303 · ОГРНИП&nbsp;325169000089885 · г.&nbsp;Казань</span>
+    <span><a href="../index.html">Главная</a> · <a href="index.html">Все статьи</a> · <a href="../privacy.html">Политика конфиденциальности</a></span>
+  </div>
+</footer>
+
+<script src="spot.js"></script>
+</body>
+</html>

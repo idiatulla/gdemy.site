@@ -3,15 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ГдеМойСайт — срочное восстановление сайта без резервной копии после сбоя хостинга</title>
-<meta name="description" content="Потеряли сайт из-за аварии на хостинге и нет резервной копии? Поможем вернуть страницы, тексты и позиции в поиске. Бесплатный аудит сохранности, официальный договор с ИП, возврат предоплаты при неудаче. Казань и удалённо по всей России.">
+<title>Восстановление сайта без бэкапа и из Веб-архива после сбоя хостинга — ГдеМойСайт</title>
+<meta name="description" content="Срочное восстановление сайта без резервной копии после сбоев Beget, ESTT, Timeweb и других хостингов. Выгрузка из Веб-архива (Wayback Machine) и кэша Яндекса и Google с сохранением URL и SEO-позиций. Бесплатный аудит, договор с ИП, Казань и вся РФ.">
 <link rel="canonical" href="https://gdemy.site/">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234ECCA3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='24' height='24' rx='5' fill='%230A0D0C' stroke='none'/%3E%3Ccircle cx='11' cy='11' r='6'/%3E%3Cpath d='m19 19-3-3'/%3E%3Cpath d='M11 8.5V11l1.8 1.2'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ГдеМойСайт">
 <meta property="og:url" content="https://gdemy.site/">
-<meta property="og:title" content="ГдеМойСайт — восстановление сайта без резервной копии после сбоя хостинга">
-<meta property="og:description" content="Соберём утраченный сайт по архивам и кэшу поисковиков с сохранением URL и SEO-позиций. Бесплатная проверка, договор с ИП, гарантия возврата предоплаты.">
+<meta property="og:title" content="ГдеМойСайт — восстановление сайта без бэкапа и из Веб-архива">
+<meta property="og:description" content="Соберём утраченный сайт из Веб-архива и кэша поисковиков с сохранением URL и SEO-позиций. Бесплатная проверка, договор с ИП, гарантия возврата предоплаты.">
+<meta property="og:image" content="https://gdemy.site/hero-bg.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:ital,wght@0,400;0,700;1,400;1,700&display=swap">
@@ -223,7 +225,120 @@ header .logo{color:#fff}
  position:relative;
  z-index:1;
 }
+.blog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:20px}
+.blog-card{background:#fff;border:1px solid #D9E6E1;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:10px;transition:transform .16s ease,border-color .16s ease}
+.blog-card:hover{transform:translateY(-3px);border-color:var(--accent)}
+.blog-tag{align-self:flex-start;padding:4px 10px;border-radius:999px;background:var(--cream);border:1px solid #C8E9DC;color:var(--accent-ink);font-size:12px;font-weight:700}
+.blog-card h3{margin:0;font-size:18px;line-height:1.3}
+.blog-card h3 a{color:#111418;text-decoration:none}
+.blog-card h3 a:hover{color:var(--accent-ink)}
+.blog-card p{margin:0;color:var(--muted);font-size:15px}
+.blog-card .more{margin-top:auto;padding-top:6px;font-weight:700;font-size:15px;color:var(--accent-ink);text-decoration:none}
+.blog-card .more:hover{text-decoration:underline}
+.blog-foot{margin-top:24px;display:flex;justify-content:flex-start}
+.btn-dark{background:var(--dark);color:#fff!important}
+.btn-dark:hover{background:var(--accent-ink);transform:translateY(-1px)}
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://gdemy.site/#website",
+      "url": "https://gdemy.site/",
+      "name": "ГдеМойСайт",
+      "inLanguage": "ru-RU"
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://gdemy.site/#business",
+      "name": "ГдеМойСайт — ИП Валеев Эдуард Хайдарович",
+      "url": "https://gdemy.site/",
+      "image": "https://gdemy.site/hero-bg.jpg",
+      "telephone": "+7-937-291-66-66",
+      "email": "info@gdemy.site",
+      "priceRange": "10000-30000 RUB",
+      "areaServed": [
+        { "@type": "City", "name": "Казань" },
+        { "@type": "Country", "name": "Россия" }
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Казань",
+        "addressRegion": "Республика Татарстан",
+        "addressCountry": "RU"
+      },
+      "sameAs": [
+        "https://t.me/idiatulla"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Услуги по восстановлению сайтов без резервной копии",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": { "@type": "Service", "name": "Восстановление визитки / лендинга (до 5 страниц)" },
+            "price": "10000",
+            "priceCurrency": "RUB"
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": { "@type": "Service", "name": "Восстановление корпоративного сайта" },
+            "priceSpecification": { "@type": "PriceSpecification", "minPrice": "20000", "priceCurrency": "RUB" }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": { "@type": "Service", "name": "Восстановление интернет-магазина" },
+            "priceSpecification": { "@type": "PriceSpecification", "minPrice": "30000", "priceCurrency": "RUB" }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://gdemy.site/#faq-schema",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Диагностика действительно ничего не стоит?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Да, мы бесплатно проверим доступные архивы и поисковые копии, покажем, что именно реально спасти, и обозначим бюджет. Оплата возникает только после вашего решения запускать работы по договору." }
+        },
+        {
+          "@type": "Question",
+          "name": "Что будет с деньгами, если вернуть сайт не выйдет?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Мы возвращаем предоплату в полном объёме. Это официальное обязательство, прописанное в договоре с ИП, так что вы финансово защищены." }
+        },
+        {
+          "@type": "Question",
+          "name": "Можно ли обойтись без предоплаты?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Да, в Казани возможна личная встреча по предварительной договорённости: оформляем документы на месте, проводим восстановление при вас, и вы оплачиваете работу после проверки готового сайта." }
+        },
+        {
+          "@type": "Question",
+          "name": "Удастся ли вернуть ресурс в точности таким, как был?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Степень точности зависит от сохранённых следов. Страницы, тексты, метатеги и структуру обычно удаётся воссоздать почти целиком. А закрытые базы данных без бэкапа недоступны — мы честно скажем об этом ещё до подписания договора." }
+        },
+        {
+          "@type": "Question",
+          "name": "А если в Wayback Machine нет ни одного снимка?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Веб-архив — не единственный источник. Подключаем кэш поисковиков, сохранённые у вас документы, презентации и внешние площадки, а недостающие фрагменты можем бережно воссоздать по вашим материалам." }
+        },
+        {
+          "@type": "Question",
+          "name": "Не упадут ли позиции сайта в Яндексе и Google?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Ключевой фактор для SEO — сохранить исходные URL-адреса, заголовки и тексты, и мы делаем на этом главный акцент. Чем быстрее проект снова начнёт отвечать поисковым роботам, тем мягче пройдёт индексация." }
+        },
+        {
+          "@type": "Question",
+          "name": "Если домен был куплен через Beget, ESTT или Timeweb, что с ним делать?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Проверим текущее состояние домена, делегирование и дату окончания регистрации, а при желании поможем безопасно перенести его к другому регистратору." }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -239,6 +354,7 @@ header .logo{color:#fff}
 <a href="#trust">Надёжность</a>
 <a href="#price">Стоимость</a>
 <a href="#faq">Ответы</a>
+<a href="stati/">Статьи</a>
 <a class="btn btn-accent" href="#form">Проверить сайт бесплатно</a>
 </nav>
 </div>
@@ -365,8 +481,8 @@ header .logo{color:#fff}
 
 <section id="trust" class="cursor-grid-light" style="padding-top:0">
 <div class="wrap">
-<h2>Почему с&nbsp;«ГдеМойСайт» безопасно</h2>
-<p class="sub">Каждый час простоя стоит бизнесу клиентов и&nbsp;выручки. Мы работаем прозрачно, по&nbsp;официальному договору и&nbsp;не&nbsp;берём деньги за&nbsp;невозможный результат.</p>
+<h2>Работать с&nbsp;нами безопасно?</h2>
+<p class="sub">Каждый час простоя стоит бизнесу клиентов и&nbsp;выручки.<br>Мы&nbsp;работаем прозрачно, по&nbsp;официальному договору<br>и&nbsp;не&nbsp;берём деньги за&nbsp;невозможный результат.</p>
 <div class="trust-grid">
 <div class="trust-card"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#178C6C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="13" height="18" rx="2.5" fill="#4ECCA3" fill-opacity=".22" stroke="none"/><path d="M13.5 21H6.5A2.5 2.5 0 0 1 4 18.5v-13A2.5 2.5 0 0 1 6.5 3h8A2.5 2.5 0 0 1 17 5.5V10"/><path d="M8 8h5M8 12h3.5"/><path d="m14.8 19.8 5.2-5.2a1.4 1.4 0 0 0-2-2l-5.2 5.2-.6 2.6 2.6-.6Z" fill="#4ECCA3" fill-opacity=".35"/></svg></div><h3>Прозрачный договор на&nbsp;старте</h3><p>Стоимость, сроки и&nbsp;ответственность закрепляются документально после бесплатного аудита&nbsp;— когда объём восстановления&nbsp;уже понятен.</p></div>
 <div class="trust-card"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#178C6C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5" fill="#4ECCA3" fill-opacity=".22" stroke="none"/><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4.5 9"/><path d="M4.5 4.8V9h4.2"/><path d="M10.6 15.8V8.6h2.4a1.8 1.8 0 0 1 0 3.6H9.4M9.4 14h3.2"/></svg></div><h3>Гарантия возврата средств</h3><p>Если по&nbsp;объективным причинам вернуть сайт не&nbsp;удастся, мы&nbsp;полностью возвращаем внесённый аванс&nbsp;— это прямо указано в&nbsp;договоре.</p></div>
@@ -422,6 +538,24 @@ header .logo{color:#fff}
 <details><summary>А&nbsp;если в&nbsp;Wayback&nbsp;Machine&nbsp;нет ни&nbsp;одного снимка?</summary><p>Веб-архив&nbsp;— не&nbsp;единственный источник. Подключаем кэш поисковиков, сохранённые у&nbsp;вас документы, презентации и&nbsp;внешние площадки, а&nbsp;недостающие фрагменты можем бережно воссоздать по&nbsp;вашим материалам.</p></details>
 <details><summary>Не&nbsp;упадут&nbsp;ли позиции сайта в&nbsp;Яндексе и&nbsp;Google?</summary><p>Ключевой фактор для&nbsp;SEO&nbsp;— сохранить исходные URL-адреса, заголовки и&nbsp;тексты, и&nbsp;мы делаем на&nbsp;этом главный акцент. Чем быстрее проект снова начнёт отвечать поисковым роботам, тем мягче пройдёт индексация.</p></details>
 <details><summary>Если домен был куплен через Beget, ESTT или&nbsp;Timeweb, что&nbsp;с&nbsp;ним делать?</summary><p>Проверим текущее состояние домена, делегирование и&nbsp;дату окончания регистрации, а&nbsp;при&nbsp;желании поможем безопасно перенести&nbsp;его к&nbsp;другому регистратору.</p></details>
+</div>
+</section>
+
+<section id="articles" class="cursor-grid-light" style="padding-top:0">
+<div class="wrap">
+<h2>Полезные инструкции и&nbsp;разборы</h2>
+<p class="sub">Подробные руководства о&nbsp;том, как&nbsp;восстановить сайт из&nbsp;Веб-архива, сохранить позиции в&nbsp;Яндексе и&nbsp;Google после сбоя хостинга и&nbsp;настроить защиту данных.</p>
+<div class="blog-grid">
+<article class="blog-card"><span class="blog-tag">Веб-архив</span><h3><a href="stati/vosstanovlenie-sajta-iz-vebarxiva.html">Как&nbsp;восстановить сайт из&nbsp;Wayback&nbsp;Machine: пошаговая инструкция</a></h3><p>Проверка снимков, выгрузка файлов, очистка кода от&nbsp;скриптов архива и&nbsp;возврат форм заявок.</p><a class="more" href="stati/vosstanovlenie-sajta-iz-vebarxiva.html">Читать инструкцию →</a></article>
+<article class="blog-card"><span class="blog-tag">Аварии хостинга</span><h3><a href="stati/sboj-beget-estt-timeweb.html">Сбои на&nbsp;Beget, ESTT и&nbsp;Timeweb в&nbsp;ноябре 2026: что&nbsp;делать без&nbsp;бэкапа</a></h3><p>Чек-лист первых действий, проверка домена, почты и&nbsp;сбор уцелевших следов проекта.</p><a class="more" href="stati/sboj-beget-estt-timeweb.html">Читать разбор →</a></article>
+<article class="blog-card"><span class="blog-tag">SEO и&nbsp;трафик</span><h3><a href="stati/kak-sohranit-seo-posle-sboya.html">Сайт не&nbsp;открывается: как&nbsp;не&nbsp;потерять позиции в&nbsp;Яндексе и&nbsp;Google</a></h3><p>Зачем отдавать HTTP&nbsp;503 вместо заглушки 200, сохранение URL, редиректов и&nbsp;переобход.</p><a class="more" href="stati/kak-sohranit-seo-posle-sboya.html">Читать руководство →</a></article>
+<article class="blog-card"><span class="blog-tag">Альтернативные источники</span><h3><a href="stati/esli-sajta-net-v-vebarxive.html">Сайта нет в&nbsp;Wayback&nbsp;Machine: 6&nbsp;способов вернуть контент</a></h3><p>Кэш поисковиков, Archive.today, Вебвизор, карточки на&nbsp;маркетплейсах и&nbsp;локальные файлы.</p><a class="more" href="stati/esli-sajta-net-v-vebarxive.html">Читать статью →</a></article>
+<article class="blog-card"><span class="blog-tag">CMS и&nbsp;магазины</span><h3><a href="stati/vosstanovlenie-wordpress-bitrix-magazin.html">Восстановление WordPress, 1С-Битрикс и&nbsp;магазина без&nbsp;бэкапа</a></h3><p>Честная матрица: что&nbsp;реально воссоздать без&nbsp;базы данных, а&nbsp;что&nbsp;пересобирается заново.</p><a class="more" href="stati/vosstanovlenie-wordpress-bitrix-magazin.html">Читать разбор →</a></article>
+<article class="blog-card"><span class="blog-tag">Профилактика</span><h3><a href="stati/avtomaticheskie-bekapy-sajta.html">Автоматические бэкапы сайта по&nbsp;правилу 3-2-1</a></h3><p>Простая схема независимого резервного копирования файлов и&nbsp;БД в&nbsp;облако.</p><a class="more" href="stati/avtomaticheskie-bekapy-sajta.html">Читать инструкцию →</a></article>
+</div>
+<div class="blog-foot">
+<a class="btn btn-dark" href="stati/">Все статьи базы знаний →</a>
+</div>
 </div>
 </section>
 
@@ -492,7 +626,7 @@ header .logo{color:#fff}
 <div class="wrap">
 <span>©&nbsp;2026&nbsp;ГдеМойСайт · Индивидуальный предприниматель Валеев Эдуард Хайдарович · ИНН&nbsp;163900390303 · ОГРНИП&nbsp;325169000089885 · г.&nbsp;Казань</span>
 <span style="flex-basis:100%">Информация на&nbsp;сайте носит исключительно информационный характер и&nbsp;ни&nbsp;при&nbsp;каких условиях не&nbsp;является публичной офертой, определяемой положениями ст.&nbsp;437 Гражданского кодекса&nbsp;РФ. Итоговая цена и&nbsp;сроки выполнения работ рассчитываются индивидуально после диагностики ресурса и&nbsp;закрепляются в&nbsp;договоре.</span>
-<span><a href="privacy.html">Политика конфиденциальности</a> · Независимый сервис, не&nbsp;аффилированный с&nbsp;хостинг-провайдерами Beget, ESTT и&nbsp;Timeweb.</span>
+<span><a href="stati/">Статьи и&nbsp;инструкции</a> · <a href="privacy.html">Политика конфиденциальности</a> · Независимый сервис, не&nbsp;аффилированный с&nbsp;хостинг-провайдерами Beget, ESTT и&nbsp;Timeweb.</span>
 </div>
 </footer>
 

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как настроить автоматические бэкапы сайта по правилу 3-2-1 — ГдеМойСайт</title>
+<meta name="description" content="Почему бэкапов внутри хостинга недостаточно: пошаговая схема автоматического резервного копирования файлов и баз данных сайта в независимое облако (Яндекс Диск, S3, Git) по правилу 3-2-1.">
+<link rel="canonical" href="https://gdemy.site/stati/avtomaticheskie-bekapy-sajta.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234ECCA3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='24' height='24' rx='5' fill='%230A0D0C' stroke='none'/%3E%3Ccircle cx='11' cy='11' r='6'/%3E%3Cpath d='m19 19-3-3'/%3E%3Cpath d='M11 8.5V11l1.8 1.2'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ГдеМойСайт">
+<meta property="og:url" content="https://gdemy.site/stati/avtomaticheskie-bekapy-sajta.html">
+<meta property="og:title" content="Автоматические бэкапы сайта по правилу 3-2-1: защита от сбоев хостинга">
+<meta property="og:description" content="Как организовать независимые автоматические резервные копии сайта, чтобы любой сбой провайдера решался переездом за 15 минут.">
+<meta property="og:image" content="https://gdemy.site/hero-bg.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:ital,wght@0,400;0,700;1,400;1,700&display=swap">
+<link rel="stylesheet" href="stati.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Как настроить автоматические бэкапы сайта по правилу 3-2-1, чтобы больше не терять данные",
+      "description": "Практическая инструкция по организации независимого автоматического резервного копирования файлов и баз данных сайта.",
+      "datePublished": "2026-12-10",
+      "dateModified": "2026-12-10",
+      "inLanguage": "ru-RU",
+      "author": { "@type": "Person", "name": "Эдуард Валеев" },
+      "publisher": { "@type": "Organization", "name": "ГдеМойСайт", "url": "https://gdemy.site/" },
+      "mainEntityOfPage": "https://gdemy.site/stati/avtomaticheskie-bekapy-sajta.html",
+      "image": "https://gdemy.site/hero-bg.jpg"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Главная", "item": "https://gdemy.site/" },
+        { "@type": "ListItem", "position": 2, "name": "Статьи", "item": "https://gdemy.site/stati/" },
+        { "@type": "ListItem", "position": 3, "name": "Автоматические бэкапы сайта 3-2-1", "item": "https://gdemy.site/stati/avtomaticheskie-bekapy-sajta.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="cursor-grid-dark">
+  <div class="wrap">
+    <a class="logo" href="../index.html">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#4ECCA3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v3l2 1.5"/></svg>
+      ГдеМойСайт
+    </a>
+    <nav aria-label="Навигация">
+      <a href="../index.html#cases">Примеры задач</a>
+      <a href="../index.html#how">Этапы</a>
+      <a href="../index.html#price">Стоимость</a>
+      <a href="index.html" style="color:var(--accent)">Статьи</a>
+      <a class="btn btn-accent" href="../index.html#form">Проверить сайт бесплатно</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page-main cursor-grid-light">
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a href="../index.html">Главная</a><span class="sep">/</span><a href="index.html">Статьи</a><span class="sep">/</span><span class="current">Автоматические бэкапы 3-2-1</span>
+    </nav>
+
+    <div class="page-head">
+      <div class="eyebrow">Защита данных</div>
+      <h1>Автоматические бэкапы сайта по&nbsp;правилу 3-2-1: как&nbsp;защититься от&nbsp;потери данных</h1>
+      <p class="page-lead">Сбои хостингов в&nbsp;ноябре 2026&nbsp;года наглядно доказали: «встроенные бэкапы провайдера» часто погибают или&nbsp;становятся недоступны вместе с&nbsp;основным сервером. Показываем простую схему резервирования, которая настраивается один раз и&nbsp;спасает бизнес.</p>
+      <div class="meta-row">
+        <span>Автор: Эдуард Валеев</span>
+        <span>·</span>
+        <span>Обновлено: 10&nbsp;декабря 2026</span>
+        <span>·</span>
+        <span>Время чтения: ~4&nbsp;минуты</span>
+      </div>
+    </div>
+
+    <div class="art-layout">
+      <aside class="art-toc" aria-label="Оглавление статьи">
+        <div class="art-toc-title">Содержание</div>
+        <ol>
+          <li><a href="#s1">1.&nbsp;Суть правила 3-2-1</a></li>
+          <li><a href="#s2">2.&nbsp;Что&nbsp;именно нужно копировать</a></li>
+          <li><a href="#s3">3.&nbsp;Куда выгружать копии</a></li>
+          <li><a href="#s4">4.&nbsp;Глубина хранения и&nbsp;проверка</a></li>
+        </ol>
+        <div class="art-toc-cta">
+          <p>Настраиваем автобэкапы при&nbsp;каждом восстановлении сайта</p>
+          <a class="btn btn-accent" href="../index.html#form">Оставить заявку</a>
+        </div>
+      </aside>
+
+      <article class="art-body">
+        <section class="art-sec" id="s1">
+          <h2>1.&nbsp;Что&nbsp;такое правило 3-2-1</h2>
+          <p>Это мировой стандарт надёжности, который работает одинаково хорошо и&nbsp;для&nbsp;небольшой визитки, и&nbsp;для&nbsp;крупного интернет-магазина:</p>
+          <ul>
+            <li><strong>3&nbsp;копии данных</strong>&nbsp;— рабочий сайт на&nbsp;сервере + 2&nbsp;резервные копии;</li>
+            <li><strong>2&nbsp;разные площадки</strong>&nbsp;— например, сервер хостинга и&nbsp;облачное хранилище другого провайдера;</li>
+            <li><strong>1&nbsp;копия полностью вне инфраструктуры хостера</strong>&nbsp;— в&nbsp;Яндекс Диске, Object Storage (S3), приватном Git-репозитории или&nbsp;на&nbsp;вашем отдельном сервере.</li>
+          </ul>
+        </section>
+
+        <section class="art-sec" id="s2">
+          <h2>2.&nbsp;Четыре вещи, которые обязательно должны быть в&nbsp;архиве</h2>
+          <ol>
+            <li><strong>Файлы сайта</strong> (код, шаблоны, медиафайлы, загруженные картинки).</li>
+            <li><strong>Дамп базы данных</strong> (MySQL/PostgreSQL), снятый консистентно через <code>mysqldump --single-transaction</code>.</li>
+            <li><strong>Конфиги сервера и&nbsp;переменные окружения</strong> (<code>.env</code>, конфиги Nginx, кроны&nbsp;— в&nbsp;зашифрованном виде).</li>
+            <li><strong>Экспорт DNS-зоны домена</strong>&nbsp;— список A, MX, TXT, SPF и&nbsp;DKIM записей, чтобы при&nbsp;переезде не&nbsp;сломать почту.</li>
+          </ol>
+        </section>
+
+        <section class="art-sec" id="s3">
+          <h2>3.&nbsp;Инструменты для&nbsp;автоматической выгрузки</h2>
+          <p>Для&nbsp;VPS и&nbsp;выделенных серверов отлично работает связка <code>cron</code> + <code>rclone</code> (отправляет зашифрованные архивы прямо в&nbsp;Яндекс Диск, Mail Облако или&nbsp;любой российский S3-бакет). Для&nbsp;статических сайтов и&nbsp;лендингов идеальный вариант&nbsp;— хранение исходников в&nbsp;Git-репозитории с&nbsp;автодеплоем на&nbsp;сервер.</p>
+          <div class="callout">
+            <p><b>Важная деталь:</b> права доступа у&nbsp;ключа выгрузки должны быть по&nbsp;возможности ограничены добавлением новых файлов (или&nbsp;используйте версионирование S3), чтобы при&nbsp;взломе сервера злоумышленник не&nbsp;смог стереть и&nbsp;внешние бэкапы.</p>
+          </div>
+        </section>
+
+        <section class="art-sec" id="s4">
+          <h2>4.&nbsp;График ротации и&nbsp;тестовое восстановление</h2>
+          <p>Оптимальная глубина хранения для&nbsp;большинства проектов: <strong>7&nbsp;ежедневных копий + 4&nbsp;еженедельные + 3&nbsp;ежемесячные</strong>. Это защищает не&nbsp;только от&nbsp;внезапного падения диска, но&nbsp;и&nbsp;от&nbsp;тихого взлома, который заметили через две недели.</p>
+          <p>И&nbsp;главное правило: <strong>бэкап, который ни&nbsp;разу не&nbsp;проверяли на&nbsp;разворачивание,&nbsp;— не&nbsp;бэкап</strong>. Хотя&nbsp;бы раз в&nbsp;квартал проверяйте, что&nbsp;архив не&nbsp;пустой, дамп БД открывается без&nbsp;ошибок, а&nbsp;уведомление о&nbsp;сбое скрипта приходит вам в&nbsp;мессенджер.</p>
+        </section>
+
+        <div class="cta-banner cursor-grid-dark">
+          <div>
+            <h2>Восстановим сайт и&nbsp;сразу настроим надёжные бэкапы</h2>
+            <p>После переноса на&nbsp;новый хостинг автоматизируем ежедневную выгрузку копий во&nbsp;внешнее облако&nbsp;— это уже входит в&nbsp;работу.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-accent" href="../index.html#form">Проверить сайт бесплатно</a>
+            <a class="btn btn-ghost" href="tel:+79372916666">+7(937)291&#8209;6666</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <section class="related">
+      <h2>Читайте также</h2>
+      <div class="articles-grid">
+        <article class="article-card">
+          <span class="article-tag">Аварии хостинга</span>
+          <h2><a href="sboj-beget-estt-timeweb.html">Сбои на&nbsp;Beget, ESTT и&nbsp;Timeweb в&nbsp;ноябре 2026: план действий</a></h2>
+          <p>Что&nbsp;делать в&nbsp;первые часы, если ваш сайт уже пропал вместе с&nbsp;хостингом.</p>
+          <a class="read-more" href="sboj-beget-estt-timeweb.html">Читать →</a>
+        </article>
+        <article class="article-card">
+          <span class="article-tag">Веб-архив</span>
+          <h2><a href="vosstanovlenie-sajta-iz-vebarxiva.html">Как&nbsp;восстановить сайт из&nbsp;Веб-архива (Wayback&nbsp;Machine)</a></h2>
+          <p>Пошаговая инструкция по&nbsp;выгрузке и&nbsp;очистке копии сайта.</p>
+          <a class="read-more" href="vosstanovlenie-sajta-iz-vebarxiva.html">Читать →</a>
+        </article>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="cursor-grid-dark">
+  <div class="wrap">
+    <span>©&nbsp;2026&nbsp;ГдеМойСайт · Индивидуальный предприниматель Валеев Эдуард Хайдарович · ИНН&nbsp;163900390303 · ОГРНИП&nbsp;325169000089885 · г.&nbsp;Казань</span>
+    <span><a href="../index.html">Главная</a> · <a href="index.html">Все статьи</a> · <a href="../privacy.html">Политика конфиденциальности</a></span>
+  </div>
+</footer>
+
+<script src="spot.js"></script>
+</body>
+</html>

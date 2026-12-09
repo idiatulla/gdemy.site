@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сайт не открывается после сбоя хостинга: как сохранить SEO и позиции в Яндексе и Google — ГдеМойСайт</title>
+<meta name="description" content="Как не потерять поисковый трафик после падения хостинга: зачем отдавать HTTP 503 вместо 200-заглушки, как сохранить прежние URL, title, H1 и редиректы при восстановлении сайта.">
+<link rel="canonical" href="https://gdemy.site/stati/kak-sohranit-seo-posle-sboya.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234ECCA3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='24' height='24' rx='5' fill='%230A0D0C' stroke='none'/%3E%3Ccircle cx='11' cy='11' r='6'/%3E%3Cpath d='m19 19-3-3'/%3E%3Cpath d='M11 8.5V11l1.8 1.2'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ГдеМойСайт">
+<meta property="og:url" content="https://gdemy.site/stati/kak-sohranit-seo-posle-sboya.html">
+<meta property="og:title" content="Сайт не открывается после сбоя хостинга: как сохранить позиции в Яндексе и Google">
+<meta property="og:description" content="Практический SEO-чеклист на время аварии и восстановления сайта: HTTP 503, точное совпадение URL, метатеги и переобход в Вебмастере.">
+<meta property="og:image" content="https://gdemy.site/hero-bg.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:ital,wght@0,400;0,700;1,400;1,700&display=swap">
+<link rel="stylesheet" href="stati.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Сайт не открывается после сбоя хостинга: как не потерять позиции в Яндексе и Google",
+      "description": "Пошаговый SEO-чеклист для сохранения органического трафика и позиций во время простоя и после восстановления сайта.",
+      "datePublished": "2026-12-10",
+      "dateModified": "2026-12-10",
+      "inLanguage": "ru-RU",
+      "author": { "@type": "Person", "name": "Эдуард Валеев" },
+      "publisher": { "@type": "Organization", "name": "ГдеМойСайт", "url": "https://gdemy.site/" },
+      "mainEntityOfPage": "https://gdemy.site/stati/kak-sohranit-seo-posle-sboya.html",
+      "image": "https://gdemy.site/hero-bg.jpg"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Главная", "item": "https://gdemy.site/" },
+        { "@type": "ListItem", "position": 2, "name": "Статьи", "item": "https://gdemy.site/stati/" },
+        { "@type": "ListItem", "position": 3, "name": "Как сохранить SEO после сбоя", "item": "https://gdemy.site/stati/kak-sohranit-seo-posle-sboya.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="cursor-grid-dark">
+  <div class="wrap">
+    <a class="logo" href="../index.html">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#4ECCA3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v3l2 1.5"/></svg>
+      ГдеМойСайт
+    </a>
+    <nav aria-label="Навигация">
+      <a href="../index.html#cases">Примеры задач</a>
+      <a href="../index.html#how">Этапы</a>
+      <a href="../index.html#price">Стоимость</a>
+      <a href="index.html" style="color:var(--accent)">Статьи</a>
+      <a class="btn btn-accent" href="../index.html#form">Проверить сайт бесплатно</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page-main cursor-grid-light">
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a href="../index.html">Главная</a><span class="sep">/</span><a href="index.html">Статьи</a><span class="sep">/</span><span class="current">Как&nbsp;сохранить SEO после сбоя</span>
+    </nav>
+
+    <div class="page-head">
+      <div class="eyebrow">SEO-руководство</div>
+      <h1>Сайт не&nbsp;открывается после сбоя хостинга: как&nbsp;не&nbsp;потерять позиции в&nbsp;Яндексе и&nbsp;Google</h1>
+      <p class="page-lead">Для&nbsp;многих компаний главная ценность сайта&nbsp;— не&nbsp;вёрстка, а&nbsp;накопленный годами поисковый трафик. Разбираем, как&nbsp;реагируют поисковые роботы на&nbsp;простой и&nbsp;что&nbsp;сделать при&nbsp;восстановлении, чтобы позиции вернулись без&nbsp;просадки.</p>
+      <div class="meta-row">
+        <span>Автор: Эдуард Валеев</span>
+        <span>·</span>
+        <span>Обновлено: 10&nbsp;декабря 2026</span>
+        <span>·</span>
+        <span>Время чтения: ~5&nbsp;минут</span>
+      </div>
+    </div>
+
+    <div class="art-layout">
+      <aside class="art-toc" aria-label="Оглавление статьи">
+        <div class="art-toc-title">Содержание</div>
+        <ol>
+          <li><a href="#s1">1.&nbsp;Сколько времени дают поисковики</a></li>
+          <li><a href="#s2">2.&nbsp;Почему 503&nbsp;лучше пустой заглушки</a></li>
+          <li><a href="#s3">3.&nbsp;Сохранение URL и&nbsp;301-редиректов</a></li>
+          <li><a href="#s4">4.&nbsp;Метатеги, заголовки и&nbsp;тексты</a></li>
+          <li><a href="#s5">5.&nbsp;Что&nbsp;сделать сразу после запуска</a></li>
+        </ol>
+        <div class="art-toc-cta">
+          <p>Боитесь потерять трафик из&nbsp;поиска?</p>
+          <a class="btn btn-accent" href="../index.html#form">Бесплатная консультация</a>
+        </div>
+      </aside>
+
+      <article class="art-body">
+        <section class="art-sec" id="s1">
+          <h2>1.&nbsp;Как&nbsp;быстро вылетают страницы из&nbsp;индекса</h2>
+          <p>Если сервер временно не&nbsp;отвечает или&nbsp;отдаёт <code>5xx</code>, ни&nbsp;Яндекс, ни&nbsp;Google не&nbsp;удаляют сайт мгновенно. Обычно у&nbsp;владельца есть «окно терпимости» от&nbsp;24&nbsp;до&nbsp;72&nbsp;часов, в&nbsp;течение которых роботы повторно заходят на&nbsp;страницы и&nbsp;ждут возвращения проекта.</p>
+          <p>Просадка начинается, если простой затягивается на&nbsp;неделю и&nbsp;дольше, либо если на&nbsp;домене появляется пустая страница со&nbsp;статусом <code>200&nbsp;OK</code>&nbsp;— тогда поисковик сразу фиксирует замену контента.</p>
+        </section>
+
+        <section class="art-sec" id="s2">
+          <h2>2.&nbsp;Правильная временная заглушка&nbsp;— только с&nbsp;кодом 503</h2>
+          <p>Если вы&nbsp;хотите показать посетителям номер телефона на&nbsp;время технических работ, настройте сервер так, чтобы он&nbsp;отдавал статус <strong><code>503 Service Unavailable</code></strong> и&nbsp;заголовок <code>Retry-After</code>:</p>
+          <pre><code>error_page 503 /maintenance.html;
+location / {
+  add_header Retry-After 3600 always;
+  return 503;
+}</code></pre>
+          <p>Для&nbsp;пользователя откроется аккуратная страница с&nbsp;контактами, а&nbsp;роботы Яндекса и&nbsp;Google поймут, что&nbsp;сбой временный, и&nbsp;сохранят текущие позиции до&nbsp;следующего обхода.</p>
+        </section>
+
+        <section class="art-sec" id="s3">
+          <h2>3.&nbsp;Золотое правило восстановления&nbsp;— те&nbsp;же URL</h2>
+          <p>Самая частая причина падения трафика после пересборки сайта&nbsp;— смена адресов страниц. Например, раньше услуга жила на&nbsp;<code>/uslugi/remont-krovli/</code>, а&nbsp;на&nbsp;новом движке превратилась в&nbsp;<code>/service-12.html</code>. Для&nbsp;поисковика это два разных документа: старый отдаёт 404, новый не&nbsp;имеет истории.</p>
+          <ul>
+            <li>Выгрузите все ранее проиндексированные URL из&nbsp;Яндекс Вебмастера, Google Search Console, Метрики и&nbsp;Веб-архива.</li>
+            <li>Воссоздайте ключевые посадочные страницы <strong>по&nbsp;тем&nbsp;же точным адресам</strong> (включая слэш на&nbsp;конце и&nbsp;протокол <code>https://</code>).</li>
+            <li>Если какую-то страницу пришлось перенести на&nbsp;новый адрес, обязательно настройте серверный <strong><code>301</code>-редирект</strong> со&nbsp;старого URL на&nbsp;новый.</li>
+          </ul>
+        </section>
+
+        <section class="art-sec" id="s4">
+          <h2>4.&nbsp;Сохраните <code>&lt;title&gt;</code>, <code>&lt;h1&gt;</code> и&nbsp;смысловое ядро текстов</h2>
+          <p>Поисковые алгоритмы сопоставляют восстановленный документ с&nbsp;тем, что&nbsp;было в&nbsp;индексе раньше. Даже если дизайн стал чуть современнее или&nbsp;движок поменялся, оставьте прежними:</p>
+          <ul>
+            <li>теги <code>&lt;title&gt;</code> и&nbsp;<code>&lt;meta name="description"&gt;</code>;</li>
+            <li>главный заголовок <code>&lt;h1&gt;</code> и&nbsp;основную структуру подзаголовков <code>&lt;h2&gt;</code>;</li>
+            <li>базовые текстовые блоки и&nbsp;ключевые формулировки на&nbsp;посадочных страницах;</li>
+            <li>корректный <code>canonical</code>, <code>robots.txt</code> и&nbsp;актуальную карту <code>sitemap.xml</code>.</li>
+          </ul>
+        </section>
+
+        <section class="art-sec" id="s5">
+          <h2>5.&nbsp;Действия сразу после возвращения сайта в&nbsp;строй</h2>
+          <ol>
+            <li>Убедитесь, что&nbsp;все ключевые страницы отдают <code>200&nbsp;OK</code>, а&nbsp;SSL-сертификат валиден без&nbsp;ошибок смешанного контента.</li>
+            <li>В&nbsp;<strong>Яндекс Вебмастере</strong> отправьте главную и&nbsp;приоритетные разделы на&nbsp;«Переобход страниц» и&nbsp;обновите <code>sitemap.xml</code>.</li>
+            <li>В&nbsp;<strong>Google Search Console</strong> проверьте главные URL через инструмент проверки адреса и&nbsp;нажмите «Запросить индексирование».</li>
+            <li>В&nbsp;течение первых 7–10&nbsp;дней отслеживайте логи ошибок <code>404</code>&nbsp;— если всплывут забытые старые адреса, сразу добавляйте <code>301</code>-редиректы.</li>
+          </ol>
+        </section>
+
+        <div class="cta-banner cursor-grid-dark">
+          <div>
+            <h2>Восстановим сайт с&nbsp;бережным сохранением SEO</h2>
+            <p>Собираем прежнюю структуру URL, метатеги и&nbsp;тексты, настраиваем редиректы, SSL и&nbsp;<code>sitemap.xml</code>, чтобы поисковики узнали ваш сайт без&nbsp;потерь.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-accent" href="../index.html#form">Запросить бесплатный аудит</a>
+            <a class="btn btn-ghost" href="tel:+79372916666">+7(937)291&#8209;6666</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <section class="related">
+      <h2>Читайте также</h2>
+      <div class="articles-grid">
+        <article class="article-card">
+          <span class="article-tag">Веб-архив</span>
+          <h2><a href="vosstanovlenie-sajta-iz-vebarxiva.html">Как&nbsp;восстановить сайт из&nbsp;Веб-архива (Wayback&nbsp;Machine)</a></h2>
+          <p>Пошаговый разбор выгрузки, очистки кода и&nbsp;возврата форм заявок.</p>
+          <a class="read-more" href="vosstanovlenie-sajta-iz-vebarxiva.html">Читать →</a>
+        </article>
+        <article class="article-card">
+          <span class="article-tag">Профилактика</span>
+          <h2><a href="avtomaticheskie-bekapy-sajta.html">Автоматические бэкапы сайта по&nbsp;правилу 3-2-1</a></h2>
+          <p>Как&nbsp;настроить резервное копирование, чтобы больше никогда не&nbsp;терять позиции и&nbsp;данные.</p>
+          <a class="read-more" href="avtomaticheskie-bekapy-sajta.html">Читать →</a>
+        </article>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="cursor-grid-dark">
+  <div class="wrap">
+    <span>©&nbsp;2026&nbsp;ГдеМойСайт · Индивидуальный предприниматель Валеев Эдуард Хайдарович · ИНН&nbsp;163900390303 · ОГРНИП&nbsp;325169000089885 · г.&nbsp;Казань</span>
+    <span><a href="../index.html">Главная</a> · <a href="index.html">Все статьи</a> · <a href="../privacy.html">Политика конфиденциальности</a></span>
+  </div>
+</footer>
+
+<script src="spot.js"></script>
+</body>
+</html>
