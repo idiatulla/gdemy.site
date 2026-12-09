@@ -131,17 +131,41 @@ footer a{color:var(--muted-d)}
 .trust-strip{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0;padding:0;list-style:none}
 .trust-strip li{display:flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid var(--line);background:var(--dark2);border-radius:999px;font-size:14px;font-weight:600;color:#D7DCE2}
 .cta-note{margin:12px 0 0;font-size:14px;color:var(--muted-d)}
-.check-box{display:flex;flex-wrap:wrap;gap:32px;align-items:center;border:2px dashed #7FD4B8;background:#F3FBF8;border-radius:20px;padding:clamp(24px,4vw,44px)}
+.check-box{display:flex;flex-wrap:wrap;gap:24px 32px;align-items:center;border:2px dashed #7FD4B8;background:#F3FBF8;border-radius:20px;padding:clamp(24px,4vw,44px)}
 .check-box>div{flex:1 1 320px;min-width:0}
 .check-box p{margin:0 0 10px;color:#3A424C}
 .check-form{display:flex;flex-wrap:wrap;gap:10px;flex-direction:row}
 .check-form input{flex:1 1 220px}
 .check-form .btn{flex:none}
-.check-links{display:none;margin-top:14px;flex-wrap:wrap;gap:10px}
+.check-form .btn:disabled{opacity:.65;cursor:wait}
+.check-result{display:none;flex:1 0 100%;min-width:0;background:#fff;border:1px solid #C8E9DC;border-radius:16px;padding:22px 24px}
+.check-result.on{display:block}
+.check-loading{display:flex;align-items:center;gap:12px;font-weight:600;color:#111418;font-size:15.5px}
+.check-dot{width:12px;height:12px;border-radius:50%;background:var(--accent);flex:none;animation:chkPulse 1s infinite ease-in-out}
+@keyframes chkPulse{0%,100%{transform:scale(.85);opacity:.5}50%{transform:scale(1.15);opacity:1}}
+.check-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+.check-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;font-size:13.5px;font-weight:700}
+.check-badge.high{background:#E3F8EF;color:#0E6B50;border:1px solid #9BD8C3}
+.check-badge.medium{background:#FFF6E5;color:#9A4C07;border:1px solid #F0CF92}
+.check-badge.low,.check-badge.unknown{background:#F0F4F3;color:#3A424C;border:1px solid #D1DDD8}
+.check-dom{font-weight:700;font-size:15px;color:#111418}
+.check-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:16px}
+.check-m{background:#F7FBFA;border:1px solid #DCE8E3;border-radius:12px;padding:14px 16px}
+.check-m .k{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:6px}
+.check-m .v{display:block;font-size:15px;font-weight:700;color:#111418;line-height:1.35}
+.check-m .v.up{color:#178C6C}
+.check-m .v.down,.check-m .v.error{color:#B91C1C}
+.check-m .s{display:block;font-size:13px;color:var(--muted);margin-top:4px;word-break:break-word}
+.check-verdict{margin:0 0 16px!important;font-size:15px;color:#2E3538!important}
+.check-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.check-actions .btn{padding:11px 18px;font-size:14.5px}
+.check-links{display:none;margin-top:0;flex-wrap:wrap;gap:8px}
 .check-links.on{display:flex}
-.check-links a{display:inline-flex;align-items:center;gap:6px;padding:10px 14px;border:1px solid #C9CED5;border-radius:10px;background:#fff;font-size:15px;font-weight:600;text-decoration:none}
-.check-after{display:none;margin-top:14px!important;font-size:15px}
+.check-links a{display:inline-flex;align-items:center;gap:6px;padding:10px 14px;border:1px solid #C9D8D2;border-radius:10px;background:#fff;font-size:14px;font-weight:600;text-decoration:none;color:#111418}
+.check-links a:hover{border-color:var(--accent-ink);color:var(--accent-ink)}
+.check-after{display:none;margin-top:12px!important;font-size:14.5px}
 .check-after.on{display:block}
+.check-err{margin:0!important;color:#991B1B!important;font-weight:600;font-size:15px}
 .trust-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:20px}
 .trust-card{background:#fff;border:1px solid #D9E6E1;border-radius:14px;padding:26px;display:flex;flex-direction:column;gap:8px}
 .trust-card .ic{width:50px;height:50px;border-radius:14px;background:var(--cream);border:1px solid #C8E9DC;display:flex;align-items:center;justify-content:center;margin-bottom:6px}
@@ -410,20 +434,39 @@ header .logo{color:#fff}
 <section class="cursor-grid-light" style="padding-bottom:0">
 <div class="wrap check-box">
 <div>
-<h2 style="font-size:clamp(22px,2.6vw,30px)">Быстрая самопроверка домена</h2>
-<p>Укажите адрес вашего ресурса&nbsp;— инструмент сформирует прямые ссылки на&nbsp;историю снимков и&nbsp;выдачу поисковиков. Наличие страниц&nbsp;там означает высокие шансы на&nbsp;успешный возврат проекта.</p>
+<h2 style="font-size:clamp(22px,2.6vw,30px)">Живая автопроверка домена</h2>
+<p>Введите адрес сайта&nbsp;— прямо сейчас проверим DNS, доступность сервера и&nbsp;количество сохранённых страниц в&nbsp;Wayback&nbsp;Machine, а&nbsp;также покажем вердикт по&nbsp;шансам восстановления.</p>
 </div>
 <div>
 <form class="check-form" id="archCheck" novalidate>
 <input type="text" id="archDomain" placeholder="vash-sait.ru" autocomplete="url" aria-label="Доменное имя сайта">
-<button class="btn btn-accent" type="submit">Показать копии</button>
+<button class="btn btn-accent" id="archBtn" type="submit">Проверить домен</button>
 </form>
+</div>
+<div class="check-result" id="archResult" aria-live="polite">
+<div class="check-loading" id="archLoading" style="display:none"><span class="check-dot" aria-hidden="true"></span><span>Проверяем DNS, доступность сайта и&nbsp;снимки в&nbsp;Веб-архиве… это займёт несколько секунд</span></div>
+<div id="archBody" style="display:none">
+<div class="check-head">
+<span class="check-badge" id="archBadge"></span>
+<span class="check-dom" id="archDomLabel"></span>
+</div>
+<div class="check-metrics">
+<div class="check-m"><span class="k">Сайт сейчас</span><span class="v" id="archSiteV"></span><span class="s" id="archSiteS"></span></div>
+<div class="check-m"><span class="k">DNS и&nbsp;хостинг</span><span class="v" id="archDnsV"></span><span class="s" id="archDnsS"></span></div>
+<div class="check-m"><span class="k">Веб-архив (Wayback)</span><span class="v" id="archWbV"></span><span class="s" id="archWbS"></span></div>
+</div>
+<p class="check-verdict" id="archVerdict"></p>
+<div class="check-actions">
+<a class="btn btn-dark" href="#form" id="archToForm">Отправить на&nbsp;бесплатный разбор ↓</a>
 <div class="check-links" id="archLinks">
 <a id="archWb" target="_blank" rel="noopener">Wayback&nbsp;Machine ↗</a>
-<a id="archYa" target="_blank" rel="noopener">Индекс Яндекса ↗</a>
-<a id="archGo" target="_blank" rel="noopener">Индекс Google ↗</a>
+<a id="archYa" target="_blank" rel="noopener">Яндекс ↗</a>
+<a id="archGo" target="_blank" rel="noopener">Google ↗</a>
 </div>
-<p class="check-after" id="archAfter">Видите сохранённые снимки или&nbsp;проиндексированные&nbsp;URL? Отлично&nbsp;— основу&nbsp;уже можно забирать. Если пусто&nbsp;— не&nbsp;спешите опускать руки, есть альтернативные каналы поиска. <a href="#form"><b>Запросите бесплатный разбор</b></a>: проверим все доступные базы и&nbsp;сообщим реальные перспективы.</p>
+</div>
+</div>
+<p class="check-err" id="archErr" style="display:none"></p>
+<p class="check-after" id="archAfter">Проверьте копии по&nbsp;прямым ссылкам выше или&nbsp;<a href="#form"><b>запросите бесплатный разбор</b></a>: изучим все доступные базы и&nbsp;сообщим реальные перспективы.</p>
 </div>
 </div>
 </section>
@@ -661,17 +704,102 @@ header .logo{color:#fff}
 <script>
 (function(){
   var f=document.getElementById('archCheck'); if(!f) return;
+  var inp=document.getElementById('archDomain');
+  var btn=document.getElementById('archBtn');
+  var box=document.getElementById('archResult');
+  var loading=document.getElementById('archLoading');
+  var body=document.getElementById('archBody');
+  var errEl=document.getElementById('archErr');
+  var links=document.getElementById('archLinks');
+  var after=document.getElementById('archAfter');
+
+  function setLinks(d, custom){
+    document.getElementById('archWb').href=(custom&&custom.wayback)||('https://web.archive.org/web/*/'+d+'/*');
+    document.getElementById('archYa').href=(custom&&custom.yandex)||('https://yandex.ru/search/?text='+encodeURIComponent('site:'+d));
+    document.getElementById('archGo').href=(custom&&custom.google)||('https://www.google.com/search?q='+encodeURIComponent('site:'+d));
+    links.classList.add('on');
+  }
+
   f.addEventListener('submit',function(e){
     e.preventDefault();
-    var d=document.getElementById('archDomain').value.trim().toLowerCase()
-      .replace(/^https?:\/\//,'').replace(/^www\./,'').split(/[\/?#\s]/)[0];
-    if(!d||d.indexOf('.')<0){ document.getElementById('archDomain').focus(); return; }
-    document.getElementById('archWb').href='https://web.archive.org/web/*/'+d+'/*';
-    document.getElementById('archYa').href='https://yandex.ru/search/?text='+encodeURIComponent('site:'+d);
-    document.getElementById('archGo').href='https://www.google.com/search?q='+encodeURIComponent('site:'+d);
-    document.getElementById('archLinks').classList.add('on');
-    document.getElementById('archAfter').classList.add('on');
-    var site=document.querySelector('#leadForm [name=site]'); if(site&&!site.value) site.value=d;
+    var d=inp.value.trim().toLowerCase()
+      .replace(/^https?:\/\//,'').replace(/^www\./,'').split(/[\/?#\s]/)[0].replace(/\.+$/,'');
+    if(!d||d.indexOf('.')<0){ inp.focus(); return; }
+
+    var siteField=document.querySelector('#leadForm [name=site]');
+    if(siteField) siteField.value=d;
+
+    box.classList.add('on');
+    loading.style.display='flex';
+    body.style.display='none';
+    errEl.style.display='none';
+    after.classList.remove('on');
+    btn.disabled=true;
+    btn.textContent='Проверяем…';
+
+    fetch('check.php?domain='+encodeURIComponent(d), { headers:{'Accept':'application/json'} })
+      .then(function(r){ return r.json(); })
+      .then(function(res){
+        loading.style.display='none';
+        if(!res||!res.ok){
+          errEl.textContent=(res&&res.message)||'Не удалось проверить домен.';
+          errEl.style.display='block';
+          return;
+        }
+
+        var badge=document.getElementById('archBadge');
+        badge.className='check-badge '+(res.verdict&&res.verdict.level||'unknown');
+        badge.textContent=(res.verdict&&res.verdict.title)||'Результат проверки';
+        document.getElementById('archDomLabel').textContent=res.domain||d;
+
+        var siteV=document.getElementById('archSiteV');
+        siteV.className='v '+(res.site&&res.site.state||'');
+        siteV.textContent=(res.site&&res.site.label)||'Нет данных';
+        document.getElementById('archSiteS').textContent=(res.site&&res.site.state==='up')?'Домен отвечает на запросы':'Если сайт не работает — не ставьте пустую заглушку';
+
+        var dnsV=document.getElementById('archDnsV');
+        dnsV.textContent=(res.dns&&res.dns.ip)?res.dns.ip:'A-запись не найдена';
+        var dnsSub=[];
+        if(res.dns&&res.dns.provider) dnsSub.push('Хостинг/NS: '+res.dns.provider);
+        else if(res.dns&&res.dns.ns&&res.dns.ns.length) dnsSub.push('NS: '+res.dns.ns.slice(0,2).join(', '));
+        document.getElementById('archDnsS').textContent=dnsSub.join(' · ')||'NS-серверы не определены';
+
+        var wbV=document.getElementById('archWbV');
+        var wbS=document.getElementById('archWbS');
+        if(res.archive&&res.archive.reachable){
+          if(res.archive.pages>0){
+            wbV.className='v up';
+            wbV.textContent=(res.archive.more?'Более 100':'Найдено '+res.archive.pages)+' стр. (200 OK)';
+            wbS.textContent=res.archive.latest_date?('Последний снимок: '+res.archive.latest_date):'Есть архивные копии';
+          } else {
+            wbV.className='v';
+            wbV.textContent='Снимков не найдено';
+            wbS.textContent='Проверим кэш Яндекса, Google и другие базы';
+          }
+        } else {
+          wbV.className='v';
+          wbV.textContent='Веб-архив не ответил вовремя';
+          wbS.textContent='Откройте ссылку Wayback Machine напрямую';
+        }
+
+        document.getElementById('archVerdict').textContent=(res.verdict&&res.verdict.text)||'';
+        var acts=document.querySelector('.check-actions'); if(acts&&links.parentNode!==acts) acts.appendChild(links);
+        setLinks(res.domain||d, res.links);
+        body.style.display='block';
+      })
+      .catch(function(){
+        loading.style.display='none';
+        setLinks(d, null);
+        body.style.display='none';
+        errEl.style.display='none';
+        after.classList.add('on');
+        links.style.marginTop='0';
+        box.insertBefore(links, after);
+      })
+      .finally(function(){
+        btn.disabled=false;
+        btn.textContent='Проверить домен';
+      });
   });
 })();
 </script>
