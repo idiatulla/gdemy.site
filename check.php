@@ -140,6 +140,7 @@ if (!empty($publicIps)) {
         CURLOPT_USERAGENT      => $ua,
         CURLOPT_PROTOCOLS      => CURLPROTO_HTTP | CURLPROTO_HTTPS,
         CURLOPT_REDIR_PROTOCOLS => CURLPROTO_HTTP | CURLPROTO_HTTPS,
+        CURLOPT_IPRESOLVE      => CURL_IPRESOLVE_V4,
         CURLOPT_RESOLVE        => [$asciiDomain . ':443:' . $publicIps[0], $asciiDomain . ':80:' . $publicIps[0]],
     ]);
     curl_multi_add_handle($mh, $chLive);
@@ -151,8 +152,11 @@ $cdxUrl = 'https://web.archive.org/cdx/search/cdx?url=' . rawurlencode($asciiDom
 $chCdx = curl_init($cdxUrl);
 curl_setopt_array($chCdx, [
     CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_CONNECTTIMEOUT => 5,
-    CURLOPT_TIMEOUT        => 11,
+    CURLOPT_FOLLOWLOCATION => true,
+    CURLOPT_MAXREDIRS      => 3,
+    CURLOPT_IPRESOLVE      => CURL_IPRESOLVE_V4,
+    CURLOPT_CONNECTTIMEOUT => 4,
+    CURLOPT_TIMEOUT        => 9,
     CURLOPT_USERAGENT      => $ua,
     CURLOPT_HTTPHEADER     => ['Accept: application/json'],
 ]);
@@ -163,8 +167,11 @@ $availUrl = 'https://archive.org/wayback/available?url=' . rawurlencode($asciiDo
 $chAvail = curl_init($availUrl);
 curl_setopt_array($chAvail, [
     CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_CONNECTTIMEOUT => 5,
-    CURLOPT_TIMEOUT        => 9,
+    CURLOPT_FOLLOWLOCATION => true,
+    CURLOPT_MAXREDIRS      => 3,
+    CURLOPT_IPRESOLVE      => CURL_IPRESOLVE_V4,
+    CURLOPT_CONNECTTIMEOUT => 4,
+    CURLOPT_TIMEOUT        => 8,
     CURLOPT_USERAGENT      => $ua,
     CURLOPT_HTTPHEADER     => ['Accept: application/json'],
 ]);
@@ -288,6 +295,7 @@ if ($cdxCode === 200 && $cdxBody !== '') {
 }
 
 $closestUrl = null;
+$cdxOk = $archiveReachable;
 if ($availCode === 200 && $availBody !== '') {
     $av = json_decode($availBody, true);
     if (is_array($av)) {
@@ -308,6 +316,8 @@ if ($availCode === 200 && $availBody !== '') {
     }
 }
 
+$closestOnly = (!$cdxOk && $closestUrl !== null);
+
 // Формируем вердикт
 $verdictLevel = 'unknown';
 $verdictTitle = 'Нужна углублённая проверка';
@@ -319,6 +329,12 @@ if ($archiveReachable) {
         $verdictTitle = 'Высокие шансы на восстановление';
         $verdictText  = 'В Веб-архиве найдено ' . ($hasMorePages ? 'более 100' : (string)$pagesCount)
             . ' сохранённых страниц со статусом 200 OK. Большую часть структуры, текстов и URL можно восстановить.';
+    } elseif ($closestOnly) {
+        $verdictLevel = 'high';
+        $verdictTitle = 'В Веб-архиве найдены копии сайта';
+        $verdictText  = 'Wayback Machine подтвердил наличие рабочего снимка сайта'
+            . ($latestTs !== '' ? ' (последний снимок: ' . format_wb_ts($latestTs) . ')' : '')
+            . '. Отправьте домен на бесплатный разбор — оценим полное число страниц и сроки сборки.';
     } elseif ($pagesCount >= 1) {
         $verdictLevel = 'medium';
         $verdictTitle = 'Частичные копии найдены';
@@ -345,6 +361,7 @@ $result = [
         'reachable'     => $archiveReachable,
         'pages'         => $pagesCount,
         'more'          => $hasMorePages,
+        'closest_only'  => $closestOnly,
         'latest_date'   => $latestTs !== '' ? format_wb_ts($latestTs) : null,
         'earliest_date' => $earliestTs !== '' ? format_wb_ts($earliestTs) : null,
         'closest_url'   => $closestUrl,

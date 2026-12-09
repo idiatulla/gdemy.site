@@ -767,7 +767,11 @@ header .logo{color:#fff}
         var wbV=document.getElementById('archWbV');
         var wbS=document.getElementById('archWbS');
         if(res.archive&&res.archive.reachable){
-          if(res.archive.pages>0){
+          if(res.archive.closest_only){
+            wbV.className='v up';
+            wbV.textContent='Найдена копия (200 OK)';
+            wbS.textContent=res.archive.latest_date?('Последний снимок: '+res.archive.latest_date):'Есть архивные копии';
+          } else if(res.archive.pages>0){
             wbV.className='v up';
             wbV.textContent=(res.archive.more?'Более 100':'Найдено '+res.archive.pages)+' стр. (200 OK)';
             wbS.textContent=res.archive.latest_date?('Последний снимок: '+res.archive.latest_date):'Есть архивные копии';
