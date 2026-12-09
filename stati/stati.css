@@ -87,11 +87,13 @@ nav a:not(.btn):hover{color:var(--accent);text-decoration:none}
 .art-tbl td b{color:#111418}
 
 /* CTA Banner */
-.cta-banner{background:var(--dark);color:#fff;border:1px solid var(--line);border-radius:18px;padding:32px;display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
-.cta-banner>div{flex:1 1 380px;min-width:0}
+.cta-banner{background:var(--dark);color:#fff;border:1px solid var(--line);border-radius:18px;padding:32px;display:flex;flex-wrap:wrap;gap:24px 32px;align-items:center;justify-content:space-between}
+.cta-banner>div:first-child{flex:1 1 320px;min-width:0}
 .cta-banner h2{font-size:clamp(20px,2.8vw,28px);margin:0 0 10px;color:#fff}
 .cta-banner p{margin:0;color:#C3CAD3;font-size:16px}
-.cta-actions{display:flex;flex-wrap:wrap;gap:10px}
+.cta-actions{flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.cta-contacts{display:flex;flex-wrap:wrap;gap:12px 10px}
+.cta-contacts .btn{padding:11px 16px;font-size:14.5px}
 
 .related{margin-top:44px}
 .related>h2{font-size:24px;margin:0 0 20px;color:#111418}
