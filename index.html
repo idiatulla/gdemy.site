@@ -249,17 +249,61 @@ header .logo{color:#fff}
  position:relative;
  z-index:1;
 }
+#how{
+ --step-grid-r:205px;
+ --step-glow-r:240px;
+}
+#how::before{
+ -webkit-mask-image:
+  radial-gradient(circle 260px at var(--spot-x) var(--spot-y),#000 0%,transparent 100%),
+  radial-gradient(circle var(--step-grid-r) at var(--s1-x,-9999px) var(--s1-y,-9999px),#000 0%,rgba(0,0,0,.38) 55%,transparent 100%),
+  radial-gradient(circle var(--step-grid-r) at var(--s2-x,-9999px) var(--s2-y,-9999px),#000 0%,rgba(0,0,0,.38) 55%,transparent 100%),
+  radial-gradient(circle var(--step-grid-r) at var(--s3-x,-9999px) var(--s3-y,-9999px),#000 0%,rgba(0,0,0,.38) 55%,transparent 100%),
+  radial-gradient(circle var(--step-grid-r) at var(--s4-x,-9999px) var(--s4-y,-9999px),#000 0%,rgba(0,0,0,.38) 55%,transparent 100%);
+ mask-image:
+  radial-gradient(circle 260px at var(--spot-x) var(--spot-y),#000 0%,transparent 100%),
+  radial-gradient(circle var(--step-grid-r) at var(--s1-x,-9999px) var(--s1-y,-9999px),#000 0%,rgba(0,0,0,.38) 55%,transparent 100%),
+  radial-gradient(circle var(--step-grid-r) at var(--s2-x,-9999px) var(--s2-y,-9999px),#000 0%,rgba(0,0,0,.38) 55%,transparent 100%),
+  radial-gradient(circle var(--step-grid-r) at var(--s3-x,-9999px) var(--s3-y,-9999px),#000 0%,rgba(0,0,0,.38) 55%,transparent 100%),
+  radial-gradient(circle var(--step-grid-r) at var(--s4-x,-9999px) var(--s4-y,-9999px),#000 0%,rgba(0,0,0,.38) 55%,transparent 100%);
+}
+#how::after{
+ background:
+  radial-gradient(circle 260px at var(--spot-x) var(--spot-y),var(--spot-glow-color),transparent 70%),
+  radial-gradient(circle var(--step-glow-r) at var(--s1-x,-9999px) var(--s1-y,-9999px),var(--spot-glow-color),transparent 70%),
+  radial-gradient(circle var(--step-glow-r) at var(--s2-x,-9999px) var(--s2-y,-9999px),var(--spot-glow-color),transparent 70%),
+  radial-gradient(circle var(--step-glow-r) at var(--s3-x,-9999px) var(--s3-y,-9999px),var(--spot-glow-color),transparent 70%),
+  radial-gradient(circle var(--step-glow-r) at var(--s4-x,-9999px) var(--s4-y,-9999px),var(--spot-glow-color),transparent 70%);
+}
+@media (max-width:720px){
+ #how{--step-grid-r:175px;--step-glow-r:205px}
+}
 .blog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:20px}
-.blog-card{background:#fff;border:1px solid #D9E6E1;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:10px;transition:transform .16s ease,border-color .16s ease}
+.blog-card{background:var(--dark2);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:10px;transition:transform .16s ease,border-color .16s ease}
 .blog-card:hover{transform:translateY(-3px);border-color:var(--accent)}
-.blog-tag{align-self:flex-start;padding:4px 10px;border-radius:999px;background:var(--cream);border:1px solid #C8E9DC;color:var(--accent-ink);font-size:12px;font-weight:700}
+.blog-tag{align-self:flex-start;padding:4px 10px;border-radius:999px;background:rgba(78,204,163,.1);border:1px solid rgba(78,204,163,.32);color:var(--accent);font-size:12px;font-weight:700}
 .blog-card h3{margin:0;font-size:18px;line-height:1.3}
-.blog-card h3 a{color:#111418;text-decoration:none}
-.blog-card h3 a:hover{color:var(--accent-ink)}
-.blog-card p{margin:0;color:var(--muted);font-size:15px}
-.blog-card .more{margin-top:auto;padding-top:6px;font-weight:700;font-size:15px;color:var(--accent-ink);text-decoration:none}
-.blog-card .more:hover{text-decoration:underline}
+.blog-card h3 a{color:#fff;text-decoration:none}
+.blog-card h3 a:hover{color:var(--accent)}
+.blog-card p{margin:0;color:var(--muted-d);font-size:15px}
+.blog-card .more{margin-top:auto;padding-top:6px;font-weight:700;font-size:15px;color:var(--accent);text-decoration:none}
+.blog-card .more:hover{color:var(--accent);text-decoration:underline}
 .blog-foot{margin-top:24px;display:flex;justify-content:flex-start}
+.dark .sub{color:var(--muted-d)}
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:20px}
+.review-card{background:#fff;border:1px solid #D9E6E1;border-radius:14px;padding:26px;display:flex;flex-direction:column;gap:16px;transition:transform .16s ease,border-color .16s ease}
+.review-card:hover{transform:translateY(-2px);border-color:var(--accent)}
+.review-head{display:flex;align-items:center;gap:14px}
+.review-logo{width:54px;height:54px;flex:none;border-radius:12px;background:#F7FBFA;border:1px solid #DCE8E3;display:flex;align-items:center;justify-content:center;padding:6px;overflow:hidden}
+.review-logo img{width:100%;height:100%;object-fit:contain;display:block}
+.review-meta{min-width:0;display:flex;flex-direction:column;gap:2px}
+.review-site{font-weight:700;font-size:17px;color:#111418;text-decoration:none;display:inline-flex;align-items:center;gap:5px}
+.review-site:hover{color:var(--accent-ink)}
+.review-org{font-size:13.5px;color:var(--muted)}
+.review-text{margin:0;color:#2E3538;font-size:15.5px;line-height:1.6}
+.review-foot{margin-top:auto;padding-top:14px;border-top:1px solid #E8F1ED;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px}
+.review-author{font-weight:700;color:#111418}
+.review-stars{color:var(--accent-ink);letter-spacing:2px;font-size:14px;line-height:1;flex:none}
 .btn-dark{background:var(--dark);color:#fff!important}
 .btn-dark:hover{background:var(--accent-ink);transform:translateY(-1px)}
 </style>
@@ -584,7 +628,7 @@ header .logo{color:#fff}
 </div>
 </section>
 
-<section id="articles" class="cursor-grid-light" style="padding-top:0">
+<section id="articles" class="dark cursor-grid-dark">
 <div class="wrap">
 <h2>Полезные инструкции и&nbsp;разборы</h2>
 <p class="sub">Подробные руководства о&nbsp;том, как&nbsp;восстановить сайт из&nbsp;Веб-архива, сохранить позиции в&nbsp;Яндексе и&nbsp;Google после сбоя хостинга и&nbsp;настроить защиту данных.</p>
@@ -597,7 +641,58 @@ header .logo{color:#fff}
 <article class="blog-card"><span class="blog-tag">Веб-архив</span><h3><a href="stati/vosstanovlenie-sajta-iz-vebarxiva.html">Как&nbsp;восстановить сайт из&nbsp;Wayback&nbsp;Machine: пошаговая инструкция</a></h3><p>Проверка снимков, выгрузка файлов, очистка кода от&nbsp;скриптов архива и&nbsp;возврат форм заявок.</p><a class="more" href="stati/vosstanovlenie-sajta-iz-vebarxiva.html">Читать инструкцию →</a></article>
 </div>
 <div class="blog-foot">
-<a class="btn btn-dark" href="stati/">Все 18&nbsp;статей базы знаний →</a>
+<a class="btn btn-accent" href="stati/">Все 18&nbsp;статей базы знаний →</a>
+</div>
+</div>
+</section>
+
+<section id="reviews" class="cursor-grid-light">
+<div class="wrap">
+<h2>Отзывы клиентов</h2>
+<p class="sub">Реальные проекты, в&nbsp;которых удалось вернуть контроль над&nbsp;доменом, собрать данные из&nbsp;архивов и&nbsp;запустить обновлённые сайты.</p>
+<div class="reviews-grid">
+<article class="review-card">
+<div class="review-head">
+<div class="review-logo"><img src="logos/it-craft16.svg" alt="Логотип IT Craft" width="42" height="42" loading="lazy"></div>
+<div class="review-meta">
+<a class="review-site" href="https://it-craft16.ru/" target="_blank" rel="noopener">it-craft16.ru <span aria-hidden="true">↗</span></a>
+<span class="review-org">ООО «Айти Крафт»</span>
+</div>
+</div>
+<p class="review-text">«Потеряли контроль над&nbsp;прежней версией корпоративного сайта и&nbsp;обратились к&nbsp;ИП&nbsp;Валееву&nbsp;Э.&nbsp;Х. Специалисты подняли сохранённые снимки из&nbsp;веб-архивов, дополнили недостающие разделы из&nbsp;наших старых технических заданий и&nbsp;файлов для&nbsp;разработчиков, а&nbsp;часть страниц вытащили из&nbsp;кэша Яндекса и&nbsp;Google. Проект не&nbsp;просто восстановили, а&nbsp;полностью пересобрали и&nbsp;заметно улучшили, вернув нам полный контроль над&nbsp;доменом. Обновлённый сайт выгодно отличается от&nbsp;старого&nbsp;— результатом очень довольны.»</p>
+<div class="review-foot">
+<span class="review-author">Нурмехаметов&nbsp;И.&nbsp;М.</span>
+<span class="review-stars" aria-label="Оценка 5 из 5">★★★★★</span>
+</div>
+</article>
+<article class="review-card">
+<div class="review-head">
+<div class="review-logo"><img src="logos/prokep.svg" alt="Логотип ProKEP.ru" width="42" height="42" loading="lazy"></div>
+<div class="review-meta">
+<a class="review-site" href="https://prokep.ru/" target="_blank" rel="noopener">prokep.ru <span aria-hidden="true">↗</span></a>
+<span class="review-org">Инженер</span>
+</div>
+</div>
+<p class="review-text">«Столкнулся с&nbsp;тем, что&nbsp;контроль над&nbsp;прежней версией сайта оказался утерян. Обратился за&nbsp;помощью к&nbsp;ИП&nbsp;Валееву&nbsp;Э.&nbsp;Х. Удалось найти слепки ресурса в&nbsp;интернет-архивах, поднять уцелевшие фрагменты из&nbsp;выдачи Яндекса и&nbsp;Google и&nbsp;совместить их&nbsp;с&nbsp;рабочими файлами и&nbsp;техзаданиями, которые сохранились у&nbsp;меня. В&nbsp;итоге сайт пересобрали заново, доработали структуру и&nbsp;восстановили управление доменным именем. Новая версия выглядит и&nbsp;работает на&nbsp;порядок лучше прежней, работой полностью доволен.»</p>
+<div class="review-foot">
+<span class="review-author">Васильев&nbsp;А.&nbsp;Н.</span>
+<span class="review-stars" aria-label="Оценка 5 из 5">★★★★★</span>
+</div>
+</article>
+<article class="review-card">
+<div class="review-head">
+<div class="review-logo"><img src="logos/gidroar.webp" alt="Логотип GIDROAR" width="42" height="42" loading="lazy"></div>
+<div class="review-meta">
+<a class="review-site" href="https://gidroar.ru/" target="_blank" rel="noopener">gidroar.ru <span aria-hidden="true">↗</span></a>
+<span class="review-org">Центр гидроабразивной резки</span>
+</div>
+</div>
+<p class="review-text">«Когда утратили доступ к&nbsp;старой версии сайта, обратились к&nbsp;ИП&nbsp;Валееву&nbsp;Э.&nbsp;Х. Команда нашла копии страниц в&nbsp;архивах интернета, собрала разрозненные материалы из&nbsp;сохранившихся ТЗ, исходников для&nbsp;разработчиков и&nbsp;поисковых систем Яндекса и&nbsp;Google. Помимо возврата контроля над&nbsp;доменом, сайт аккуратно пересобрали и&nbsp;существенно обновили. Текущая версия заметно превосходит прежнюю по&nbsp;удобству и&nbsp;оформлению&nbsp;— сотрудничеством остались очень довольны.»</p>
+<div class="review-foot">
+<span class="review-author">Солдатов&nbsp;Е.&nbsp;Е.</span>
+<span class="review-stars" aria-label="Оценка 5 из 5">★★★★★</span>
+</div>
+</article>
 </div>
 </div>
 </section>
@@ -844,6 +939,29 @@ header .logo{color:#fff}
 </script>
 <script>
 (function(){
+  var how=document.getElementById('how');
+  if(how){
+    var steps=[].slice.call(how.querySelectorAll('.step'));
+    if(steps.length){
+      var placeStepSpots=function(){
+        var hr=how.getBoundingClientRect();
+        for(var i=0;i<steps.length;i++){
+          var sr=steps[i].getBoundingClientRect();
+          how.style.setProperty('--s'+(i+1)+'-x',(sr.left-hr.left+sr.width/2).toFixed(1)+'px');
+          how.style.setProperty('--s'+(i+1)+'-y',(sr.top-hr.top+sr.height/2).toFixed(1)+'px');
+        }
+      };
+      placeStepSpots();
+      window.addEventListener('resize',placeStepSpots,{passive:true});
+      window.addEventListener('load',placeStepSpots);
+      if(document.fonts&&document.fonts.ready) document.fonts.ready.then(placeStepSpots);
+      if(typeof ResizeObserver!=='undefined'){
+        var ro=new ResizeObserver(placeStepSpots);
+        ro.observe(how);
+        steps.forEach(function(s){ro.observe(s);});
+      }
+    }
+  }
   var targets=[].slice.call(document.querySelectorAll('.cursor-grid-dark, .cursor-grid-light'));
   if(!targets.length) return;
   if(!window.matchMedia||!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
