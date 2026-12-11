@@ -375,6 +375,7 @@ $result = [
         'wayback' => 'https://web.archive.org/web/*/' . $asciiDomain . '/*',
         'yandex'  => 'https://yandex.ru/search/?text=' . rawurlencode('site:' . $displayDomain),
         'google'  => 'https://www.google.com/search?q=' . rawurlencode('site:' . $displayDomain),
+        'whois'   => 'https://whois.ru/' . rawurlencode($asciiDomain),
     ],
 ];
 

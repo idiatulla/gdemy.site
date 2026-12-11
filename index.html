@@ -506,6 +506,7 @@ header .logo{color:#fff}
 <a id="archWb" target="_blank" rel="noopener">Wayback&nbsp;Machine ↗</a>
 <a id="archYa" target="_blank" rel="noopener">Яндекс ↗</a>
 <a id="archGo" target="_blank" rel="noopener">Google ↗</a>
+<a id="archWhois" target="_blank" rel="noopener">Whois.ru ↗</a>
 </div>
 </div>
 </div>
@@ -670,7 +671,7 @@ header .logo{color:#fff}
 <div class="review-logo"><img src="logos/prokep.svg" alt="Логотип ProKEP.ru" width="42" height="42" loading="lazy"></div>
 <div class="review-meta">
 <a class="review-site" href="https://prokep.ru/" target="_blank" rel="noopener">prokep.ru <span aria-hidden="true">↗</span></a>
-<span class="review-org">Инженер</span>
+<span class="review-org">Центр решений КриптоПро и&nbsp;КЭП</span>
 </div>
 </div>
 <p class="review-text">«Столкнулся с&nbsp;тем, что&nbsp;контроль над&nbsp;прежней версией сайта оказался утерян. Обратился за&nbsp;помощью к&nbsp;ИП&nbsp;Валееву&nbsp;Э.&nbsp;Х. Удалось найти слепки ресурса в&nbsp;интернет-архивах, поднять уцелевшие фрагменты из&nbsp;выдачи Яндекса и&nbsp;Google и&nbsp;совместить их&nbsp;с&nbsp;рабочими файлами и&nbsp;техзаданиями, которые сохранились у&nbsp;меня. В&nbsp;итоге сайт пересобрали заново, доработали структуру и&nbsp;восстановили управление доменным именем. Новая версия выглядит и&nbsp;работает на&nbsp;порядок лучше прежней, работой полностью доволен.»</p>
@@ -812,6 +813,7 @@ header .logo{color:#fff}
     document.getElementById('archWb').href=(custom&&custom.wayback)||('https://web.archive.org/web/*/'+d+'/*');
     document.getElementById('archYa').href=(custom&&custom.yandex)||('https://yandex.ru/search/?text='+encodeURIComponent('site:'+d));
     document.getElementById('archGo').href=(custom&&custom.google)||('https://www.google.com/search?q='+encodeURIComponent('site:'+d));
+    document.getElementById('archWhois').href=(custom&&custom.whois)||('https://whois.ru/'+encodeURIComponent(d));
     links.classList.add('on');
   }
 
