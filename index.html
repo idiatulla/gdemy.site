@@ -278,6 +278,27 @@ header .logo{color:#fff}
 @media (max-width:720px){
  #how{--step-grid-r:175px;--step-glow-r:205px}
 }
+.head-spot{
+ --h-x:-9999px;
+ --h-y:-9999px;
+ --h-grx:240px;
+ --h-gry:102px;
+ --h-rx:280px;
+ --h-ry:145px;
+}
+.head-spot::before{
+ -webkit-mask-image:
+  radial-gradient(circle 260px at var(--spot-x) var(--spot-y),#000 0%,transparent 100%),
+  radial-gradient(ellipse var(--h-grx) var(--h-gry) at var(--h-x) var(--h-y),#000 0%,rgba(0,0,0,.38) 55%,transparent 100%);
+ mask-image:
+  radial-gradient(circle 260px at var(--spot-x) var(--spot-y),#000 0%,transparent 100%),
+  radial-gradient(ellipse var(--h-grx) var(--h-gry) at var(--h-x) var(--h-y),#000 0%,rgba(0,0,0,.38) 55%,transparent 100%);
+}
+.head-spot::after{
+ background:
+  radial-gradient(circle 260px at var(--spot-x) var(--spot-y),var(--spot-glow-color),transparent 70%),
+  radial-gradient(ellipse var(--h-rx) var(--h-ry) at var(--h-x) var(--h-y),var(--spot-glow-color),transparent 70%);
+}
 .blog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:20px}
 .blog-card{background:var(--dark2);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:10px;transition:transform .16s ease,border-color .16s ease}
 .blog-card:hover{transform:translateY(-3px);border-color:var(--accent)}
@@ -465,7 +486,7 @@ header .logo{color:#fff}
 </div>
 </section>
 
-<section class="cursor-grid-light" style="background:var(--cream)">
+<section class="cursor-grid-light head-spot" style="background:var(--cream)">
 <div class="wrap split">
 <h2>Почему сайты исчезли</h2>
 <div>
@@ -516,7 +537,7 @@ header .logo{color:#fff}
 </div>
 </section>
 
-<section class="cursor-grid-light">
+<section class="cursor-grid-light head-spot">
 <div class="wrap">
 <h2>Где&nbsp;мы ищем пропавшие данные</h2>
 <p class="sub">Исследуем сразу несколько независимых каналов и&nbsp;объединяем найденное в&nbsp;цельный рабочий ресурс.</p>
@@ -529,7 +550,7 @@ header .logo{color:#fff}
 </div>
 </section>
 
-<section class="cursor-grid-light" style="padding-top:0">
+<section class="cursor-grid-light" style="padding-top:0;padding-bottom:0">
 <div class="wrap box">
 <h2 style="margin-bottom:32px">Итог нашей работы</h2>
 <ul class="checks">
@@ -543,7 +564,7 @@ header .logo{color:#fff}
 </div>
 </section>
 
-<section id="cases" class="cursor-grid-light" style="padding-top:0">
+<section id="cases" class="cursor-grid-light head-spot">
 <div class="wrap">
 <h2>С&nbsp;какими задачами к&nbsp;нам приходят</h2>
 <p class="sub">Ниже&nbsp;— типовые сценарии после серверных аварий, чтобы&nbsp;вы заранее понимали порядок действий и&nbsp;бюджет. Конкретный объём работ всегда зависит от&nbsp;сохранности вашего проекта.</p>
@@ -616,7 +637,7 @@ header .logo{color:#fff}
 </div>
 </section>
 
-<section id="faq" class="cursor-grid-light">
+<section id="faq" class="cursor-grid-light head-spot">
 <div class="faq">
 <h2 style="margin-bottom:32px">Ответы на&nbsp;главные вопросы</h2>
 <details class="hl" open><summary>Диагностика действительно ничего не&nbsp;стоит?</summary><p>Да, мы&nbsp;бесплатно проверим доступные архивы и&nbsp;поисковые копии, покажем, что&nbsp;именно реально спасти, и&nbsp;обозначим бюджет. Оплата возникает только после вашего решения запускать работы по&nbsp;договору.</p></details>
@@ -647,7 +668,7 @@ header .logo{color:#fff}
 </div>
 </section>
 
-<section id="reviews" class="cursor-grid-light">
+<section id="reviews" class="cursor-grid-light head-spot">
 <div class="wrap">
 <h2>Отзывы клиентов</h2>
 <p class="sub">Реальные проекты, в&nbsp;которых удалось вернуть контроль над&nbsp;доменом, собрать данные из&nbsp;архивов и&nbsp;запустить обновлённые сайты.</p>
@@ -962,6 +983,40 @@ header .logo{color:#fff}
         ro.observe(how);
         steps.forEach(function(s){ro.observe(s);});
       }
+    }
+  }
+  var headSecs=[].slice.call(document.querySelectorAll('.head-spot'));
+  if(headSecs.length){
+    var placeHeadSpots=function(){
+      for(var i=0;i<headSecs.length;i++){
+        var sec=headSecs[i], h2=sec.querySelector('h2');
+        if(!h2) continue;
+        var sr=sec.getBoundingClientRect();
+        var rng=document.createRange();
+        rng.selectNodeContents(h2);
+        var hr=rng.getBoundingClientRect();
+        if(!hr.width||!hr.height) hr=h2.getBoundingClientRect();
+        var cx=hr.left-sr.left+hr.width/2;
+        var cy=hr.top-sr.top+hr.height/2;
+        var grx=Math.max(190,Math.round(hr.width*0.64));
+        var gry=Math.max(90,Math.min(135,Math.floor(cy)));
+        var rx=Math.max(220,Math.round(hr.width*0.74));
+        var ry=Math.max(125,Math.min(185,Math.floor(cy/0.7)));
+        sec.style.setProperty('--h-x',cx.toFixed(1)+'px');
+        sec.style.setProperty('--h-y',cy.toFixed(1)+'px');
+        sec.style.setProperty('--h-grx',grx+'px');
+        sec.style.setProperty('--h-gry',gry+'px');
+        sec.style.setProperty('--h-rx',rx+'px');
+        sec.style.setProperty('--h-ry',ry+'px');
+      }
+    };
+    placeHeadSpots();
+    window.addEventListener('resize',placeHeadSpots,{passive:true});
+    window.addEventListener('load',placeHeadSpots);
+    if(document.fonts&&document.fonts.ready) document.fonts.ready.then(placeHeadSpots);
+    if(typeof ResizeObserver!=='undefined'){
+      var hro=new ResizeObserver(placeHeadSpots);
+      headSecs.forEach(function(s){hro.observe(s);});
     }
   }
   var targets=[].slice.call(document.querySelectorAll('.cursor-grid-dark, .cursor-grid-light'));
